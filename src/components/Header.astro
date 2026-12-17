@@ -1,0 +1,326 @@
+---
+// Header.astro - サイト共通ヘッダー（siteConfig連動・ライト/ダーク両対応）
+import { siteConfig } from '../config/site.config';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '/' } = Astro.props;
+
+const navLinks = [
+  { href: '/', label: 'ホーム' },
+  { href: '/articles/', label: '検証記事一覧' },
+  { href: '/about/', label: '運営者情報' },
+  { href: '/contact/', label: 'お問い合わせ' },
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  return currentPath.startsWith(href);
+};
+---
+
+<header class="site-header" role="banner">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label={`${siteConfig.siteName} - トップページへ`}>
+      <svg class="logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="headerLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color={siteConfig.accentColors.primary} />
+            <stop offset="60%" stop-color={siteConfig.accentColors.secondary} />
+            <stop offset="100%" stop-color={siteConfig.accentColors.accent} />
+          </linearGradient>
+        </defs>
+        <path d="M16 2L4 10v12l12 8 12-8V10L16 2z" fill="url(#headerLogoGradient)" />
+        <path d="M16 6l8 4.5v11l-8 5.5-8-5.5v-11L16 6z" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" />
+        <circle cx="16" cy="16" r="4" fill="rgba(255,255,255,0.25)" />
+      </svg>
+      <span class="logo-text">{siteConfig.shortName}</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="メインナビゲーション">
+      <ul class="nav-list" role="list">
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class={`nav-link ${isActive(link.href) ? 'active' : ''}`}
+              aria-current={isActive(link.href) ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href="/articles/" class="btn btn-primary nav-cta" aria-label="検証記事一覧を見る">
+      検証記事を見る
+    </a>
+
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="メニューを開閉" type="button">
+      <span class="hamburger" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </div>
+
+  <nav id="nav-mobile" class="nav-mobile" aria-label="モバイルメニュー" hidden>
+    <ul class="nav-mobile-list" role="list">
+      {navLinks.map((link) => (
+        <li>
+          <a
+            href={link.href}
+            class={`nav-mobile-link ${isActive(link.href) ? 'active' : ''}`}
+            aria-current={isActive(link.href) ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
+      <li class="nav-mobile-cta">
+        <a href="/articles/" class="btn btn-primary btn-block">検証記事一覧を見る</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--color-header-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-md) 0;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    text-decoration: none;
+    color: var(--color-text);
+    flex-shrink: 0;
+    min-width: 0;
+  }
+
+  .logo:hover {
+    text-decoration: none;
+    color: var(--color-primary);
+  }
+
+  .logo-icon {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .logo-text {
+    font-size: var(--text-lg);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  @media (max-width: 390px) {
+    .logo-text {
+      font-size: var(--text-base);
+    }
+  }
+
+  .nav-desktop {
+    display: none;
+  }
+
+  @media (min-width: 769px) {
+    .nav-desktop {
+      display: block;
+    }
+  }
+
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    list-style: none;
+  }
+
+  .nav-link {
+    display: block;
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    text-decoration: none;
+  }
+
+  .nav-link:hover {
+    color: var(--color-primary);
+    background: var(--gradient-primary-subtle);
+    text-decoration: none;
+  }
+
+  .nav-link.active {
+    color: var(--color-primary);
+    background: var(--gradient-primary-subtle);
+    font-weight: 700;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  @media (min-width: 769px) {
+    .nav-cta {
+      display: inline-flex;
+      margin-left: var(--space-md);
+    }
+  }
+
+  .nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  @media (min-width: 769px) {
+    .nav-toggle {
+      display: none;
+    }
+  }
+
+  .hamburger {
+    position: relative;
+    width: 24px;
+    height: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--color-text);
+    border-radius: 2px;
+    transition: all var(--transition-normal);
+  }
+
+  .nav-toggle[aria-expanded='true'] .hamburger span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .nav-toggle[aria-expanded='true'] .hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle[aria-expanded='true'] .hamburger span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .nav-mobile {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-bg-white);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-lg);
+    padding: var(--space-lg) var(--container-padding);
+    animation: slideDown var(--transition-normal) ease;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .nav-mobile-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .nav-mobile-link {
+    display: block;
+    padding: var(--space-md) var(--space-lg);
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--color-text);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    text-decoration: none;
+  }
+
+  .nav-mobile-link:hover,
+  .nav-mobile-link.active {
+    color: var(--color-primary);
+    background: var(--gradient-primary-subtle);
+    text-decoration: none;
+  }
+
+  .nav-mobile-cta {
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const mobileNav = document.querySelector<HTMLElement>('.nav-mobile');
+
+  if (toggle && mobileNav) {
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      mobileNav.hidden = expanded;
+    });
+
+    mobileNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', 'false');
+        mobileNav.hidden = true;
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileNav.hidden) {
+        toggle.setAttribute('aria-expanded', 'false');
+        mobileNav.hidden = true;
+        toggle.focus();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,107 @@
+---
+// ComparisonTable.astro - MDX用 汎用比較表コンポーネント
+export interface ComparisonTableRow {
+  label: string;
+  values: string[];
+  highlightCol?: number;
+}
+
+interface Props {
+  caption?: string;
+  headers: string[];
+  rows: ComparisonTableRow[];
+  note?: string;
+}
+
+const { caption, headers, rows, note } = Astro.props;
+---
+
+<figure class="mdx-comparison-block">
+  {caption && <figcaption class="mdx-comparison-caption">{caption}</figcaption>}
+  <div class="table-wrapper">
+    <table class="comparison-table mdx-table" aria-label={caption || '比較表'}>
+      <thead>
+        <tr>
+          <th scope="col">比較項目</th>
+          {headers.map((header) => (
+            <th scope="col">{header}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <td>{row.label}</td>
+            {row.values.map((val, colIdx) => (
+              <td class={row.highlightCol === colIdx ? 'highlight' : ''}>{val}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- モバイル用カードフォールバック -->
+  <div class="mdx-mobile-cards">
+    {headers.map((header, colIdx) => (
+      <div class="comparison-card">
+        <div class="comparison-card-header">
+          <span class="comparison-card-title">{header}</span>
+        </div>
+        {rows.map((row) => (
+          <div class="comparison-card-row">
+            <span class="comparison-card-label">{row.label}</span>
+            <span class={`comparison-card-value ${row.highlightCol === colIdx ? 'is-highlight' : ''}`}>
+              {row.values[colIdx] ?? '—'}
+            </span>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+
+  {note && <p class="mdx-comparison-note">※ {note}</p>}
+</figure>
+
+<style>
+  .mdx-comparison-block {
+    margin: var(--space-xl) 0;
+  }
+
+  .mdx-comparison-caption {
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: var(--space-sm);
+  }
+
+  .mdx-table {
+    min-width: 520px;
+  }
+
+  .mdx-mobile-cards {
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    .mdx-comparison-block .table-wrapper {
+      display: none;
+    }
+
+    .mdx-mobile-cards {
+      display: block;
+    }
+  }
+
+  .comparison-card-value.is-highlight {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  .mdx-comparison-note {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin-top: var(--space-sm);
+    margin-bottom: 0;
+  }
+</style>

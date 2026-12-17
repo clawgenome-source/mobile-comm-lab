@@ -1,0 +1,273 @@
+---
+// Footer.astro - サイト共通フッター（siteConfig & 記事コレクション連動）
+import { getCollection } from 'astro:content';
+import { siteConfig } from '../config/site.config';
+
+const currentYear = new Date().getFullYear();
+
+const articles = await getCollection('articles', ({ data }) => !data.draft);
+const latestArticleLinks = articles
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 4)
+  .map((entry) => ({
+    href: `/articles/${entry.id}/`,
+    label: entry.data.title,
+  }));
+
+const snsLinks = [
+  siteConfig.sns.x ? { href: siteConfig.sns.x, label: `X (${siteConfig.sns.xHandle || '公式'})` } : null,
+  siteConfig.sns.youtube ? { href: siteConfig.sns.youtube, label: 'YouTube' } : null,
+  siteConfig.sns.github ? { href: siteConfig.sns.github, label: 'GitHub' } : null,
+  siteConfig.sns.instagram ? { href: siteConfig.sns.instagram, label: 'Instagram' } : null,
+  siteConfig.sns.note ? { href: siteConfig.sns.note, label: 'note' } : null,
+].filter((item): item is { href: string; label: string } => item !== null);
+
+const footerLinks = {
+  navigation: [
+    { href: '/', label: 'ホーム' },
+    { href: '/articles/', label: '検証記事一覧' },
+    { href: '/about/', label: '運営者情報' },
+    { href: '/contact/', label: 'お問い合わせ' },
+  ],
+  articles:
+    latestArticleLinks.length > 0
+      ? latestArticleLinks
+      : [{ href: '/articles/', label: 'すべての記事を見る' }],
+  legal: [
+    { href: '/about/', label: '運営者情報' },
+    { href: '/privacy/', label: 'プライバシーポリシー' },
+    { href: '/disclaimer/', label: '免責事項' },
+    { href: '/contact/', label: 'お問い合わせ' },
+    { href: '/sitemap.xml', label: 'サイトマップ' },
+  ],
+  external: [...siteConfig.footerLinks.external, ...snsLinks],
+};
+---
+
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo" aria-label={`${siteConfig.siteName} - トップページへ`}>
+          <svg class="logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="footerLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color={siteConfig.accentColors.primary} />
+                <stop offset="60%" stop-color={siteConfig.accentColors.secondary} />
+                <stop offset="100%" stop-color={siteConfig.accentColors.accent} />
+              </linearGradient>
+            </defs>
+            <path d="M16 2L4 10v12l12 8 12-8V10L16 2z" fill="url(#footerLogoGradient)" />
+            <path d="M16 6l8 4.5v11l-8 5.5-8-5.5v-11L16 6z" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" />
+            <circle cx="16" cy="16" r="4" fill="rgba(255,255,255,0.25)" />
+          </svg>
+          <span class="logo-text">{siteConfig.shortName}</span>
+        </a>
+        <p class="footer-tagline">{siteConfig.tagline}</p>
+        <p class="footer-pr-label">{siteConfig.prDisclosure.shortLabel}</p>
+        <p class="footer-copyright">
+          &copy; {currentYear} {siteConfig.siteName}. All rights reserved.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="サイトナビゲーション">
+        <h3 class="footer-heading">ナビゲーション</h3>
+        <ul class="footer-list" role="list">
+          {footerLinks.navigation.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav class="footer-nav" aria-label="最新検証記事">
+        <h3 class="footer-heading">最新の検証記事</h3>
+        <ul class="footer-list" role="list">
+          {footerLinks.articles.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav class="footer-nav" aria-label="法的情報">
+        <h3 class="footer-heading">運営・法的情報</h3>
+        <ul class="footer-list" role="list">
+          {footerLinks.legal.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav class="footer-nav" aria-label={snsLinks.length > 0 ? '公式リンク・SNS' : '参考・公式リンク'}>
+        <h3 class="footer-heading">{snsLinks.length > 0 ? '公式・SNS' : '参考・公式リンク'}</h3>
+        <ul class="footer-list" role="list">
+          {footerLinks.external.map((link) => (
+            <li>
+              <a href={link.href} target="_blank" rel="noopener noreferrer" class="external-link">
+                {link.label}
+                <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                  <polyline points="15 3 21 3 21 9" />
+                  <line x1="10" y1="14" x2="21" y2="3" />
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-disclaimer">{siteConfig.prDisclosure.footerDisclaimer}</p>
+      <p class="footer-built">
+        {siteConfig.domain} • Powered by <a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-bg-white);
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-3xl) 0 var(--space-xl);
+    margin-top: auto;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+    margin-bottom: var(--space-2xl);
+  }
+
+  @media (min-width: 640px) {
+    .footer-grid {
+      grid-template-columns: 1.5fr repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer-grid {
+      grid-template-columns: 2fr 1fr 1.2fr 1fr 1fr;
+    }
+  }
+
+  .footer-brand {
+    max-width: 300px;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    text-decoration: none;
+    color: var(--color-text);
+    margin-bottom: var(--space-md);
+  }
+
+  .footer-logo:hover {
+    text-decoration: none;
+  }
+
+  .footer-logo .logo-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .footer-logo .logo-text {
+    font-size: var(--text-lg);
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .footer-tagline {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-sm);
+  }
+
+  .footer-pr-label {
+    display: inline-block;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    padding: 2px var(--space-sm);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-sm);
+  }
+
+  .footer-copyright {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .footer-heading {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--color-text);
+    margin-bottom: var(--space-md);
+  }
+
+  .footer-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .footer-list a {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .footer-list a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+  }
+
+  .external-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .external-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+
+  .footer-bottom {
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+  }
+
+  .footer-disclaimer {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-sm);
+  }
+
+  .footer-built {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .footer-built a {
+    color: var(--color-text-secondary);
+  }
+</style>

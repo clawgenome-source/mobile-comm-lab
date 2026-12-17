@@ -1,0 +1,800 @@
+---
+// QuickDiagnosis.astro - 目的別クイック診断ガイド
+---
+
+<section class="diagnosis-section section" aria-labelledby="diagnosis-title">
+  <div class="container">
+    <header class="section-header">
+      <h2 id="diagnosis-title" class="section-title">目的別クイック診断</h2>
+      <p class="section-subtitle">
+        3つの質問に答えるだけで、あなたに最適なGeminiプラン・活用法がわかります
+      </p>
+    </header>
+
+    <div class="diagnosis-flow">
+      <!-- ステップ1: 目的 -->
+      <div class="diagnosis-step" id="step-purpose">
+        <div class="step-header">
+          <span class="step-number">1</span>
+          <h3 class="step-title">主な利用目的は？</h3>
+        </div>
+        <div class="step-options" role="radiogroup" aria-label="利用目的を選択">
+          <label class="option-card" data-value="creative" role="radio" aria-checked="false" tabindex="0">
+            <div class="option-icon creative">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+            </div>
+            <div class="option-content">
+              <span class="option-label">動画・画像制作</span>
+              <span class="option-desc">Veo 2, Imagen 3でクリエイティブ制作</span>
+            </div>
+          </label>
+          <label class="option-card" data-value="development" role="radio" aria-checked="false" tabindex="0">
+            <div class="option-icon development">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </div>
+            <div class="option-content">
+              <span class="option-label">プログラミング開発</span>
+              <span class="option-desc">コード生成、デバッグ、API活用</span>
+            </div>
+          </label>
+          <label class="option-card" data-value="business" role="radio" aria-checked="false" tabindex="0">
+            <div class="option-icon business">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+            </div>
+            <div class="option-content">
+              <span class="option-label">ビジネス・文書作成</span>
+              <span class="option-desc">Gmail/Docs/Sheets連携、資料作成</span>
+            </div>
+          </label>
+          <label class="option-card" data-value="learning" role="radio" aria-checked="false" tabindex="0">
+            <div class="option-icon learning">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </div>
+            <div class="option-content">
+              <span class="option-label">学習・情報整理</span>
+              <span class="option-desc">NotebookLM、論文・教科書の要約</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- ステップ2: 予算 -->
+      <div class="diagnosis-step" id="step-budget" hidden>
+        <div class="step-header">
+          <span class="step-number">2</span>
+          <h3 class="step-title">月額予算の目安は？</h3>
+        </div>
+        <div class="step-options" role="radiogroup" aria-label="予算を選択">
+          <label class="option-card" data-value="free" role="radio" aria-checked="false" tabindex="0">
+            <div class="option-icon free">
+              <span>¥0</span>
+            </div>
+            <div class="option-content">
+              <span class="option-label">無料で始めたい</span>
+              <span class="option-desc">まずは無料版で試してみる</span>
+            </div>
+          </label>
+          <label class="option-card" data-value="standard" role="radio" aria-checked="false" tabindex="0">
+            <div class="option-icon standard">
+              <span>~¥3,000</span>
+            </div>
+            <div class="option-content">
+              <span class="option-label">月額3,000円程度まで</span>
+              <span class="option-desc">Google AI Proプラン相当</span>
+            </div>
+          </label>
+          <label class="option-card" data-value="premium" role="radio" aria-checked="false" tabindex="0">
+            <div class="option-icon premium">
+              <span>~¥5,000</span>
+            </div>
+            <div class="option-content">
+              <span class="option-label">月額5,000円程度まで</span>
+              <span class="option-desc">Google AI Ultraプラン相当</span>
+            </div>
+          </label>
+          <label class="option-card" data-value="enterprise" role="radio" aria-checked="false" tabindex="0">
+            <div class="option-icon enterprise">
+              <span>¥5,000〜</span>
+            </div>
+            <div class="option-content">
+              <span class="option-label">予算に制限なし</span>
+              <span class="option-desc">最高性能・エンタープライズ機能</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- ステップ3: 重視機能 -->
+      <div class="diagnosis-step" id="step-feature" hidden>
+        <div class="step-header">
+          <span class="step-number">3</span>
+          <h3 class="step-title">特に重視する機能は？</h3>
+        </div>
+        <div class="step-options" role="radiogroup" aria-label="重視機能を選択">
+          <label class="option-card" data-value="context" role="radio" aria-checked="false" tabindex="0">
+            <div class="option-icon context">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+            </div>
+            <div class="option-content">
+              <span class="option-label">長文・大量ドキュメント処理</span>
+              <span class="option-desc">200万トークンで教科書・論文まるごと</span>
+            </div>
+          </label>
+          <label class="option-card" data-value="integration" role="radio" aria-checked="false" tabindex="0">
+            <div class="option-icon integration">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="3" width="7" height="7"/>
+                <rect x="15" y="3" width="7" height="7"/>
+                <rect x="2" y="14" width="7" height="7"/>
+                <rect x="15" y="14" width="7" height="7"/>
+              </svg>
+            </div>
+            <div class="option-content">
+              <span class="option-label">Googleアプリ連携</span>
+              <span class="option-desc">Gmail, Drive, Docs, Sheets, YouTube</span>
+            </div>
+          </label>
+          <label class="option-card" data-value="api" role="radio" aria-checked="false" tabindex="0">
+            <div class="option-icon api">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="2" width="6" height="6" rx="2"/>
+                <rect x="16" y="2" width="6" height="6" rx="2"/>
+                <rect x="2" y="16" width="6" height="6" rx="2"/>
+                <rect x="16" y="16" width="6" height="6" rx="2"/>
+                <line x1="8" y1="5" x2="16" y2="5"/>
+                <line x1="8" y1="19" x2="16" y2="19"/>
+                <line x1="5" y1="8" x2="5" y2="16"/>
+                <line x1="19" y1="8" x2="19" y2="16"/>
+              </svg>
+            </div>
+            <div class="option-content">
+              <span class="option-label">API・自動化</span>
+              <span class="option-desc">AI Studio、Function Calling、自動化</span>
+            </div>
+          </label>
+          <label class="option-card" data-value="notebooklm" role="radio" aria-checked="false" tabindex="0">
+            <div class="option-icon notebooklm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </div>
+            <div class="option-content">
+              <span class="option-label">NotebookLM活用</span>
+              <span class="option-desc">音声概要、情報整理、学習効率化</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- 結果表示 -->
+      <div class="diagnosis-result" id="diagnosis-result" hidden>
+        <div class="result-card">
+          <div class="result-header">
+            <div class="result-badge">診断結果</div>
+            <h3 class="result-title" id="result-title"></h3>
+            <p class="result-subtitle" id="result-subtitle"></p>
+          </div>
+
+          <div class="result-plan" id="result-plan">
+            <!-- 動的に挿入 -->
+          </div>
+
+          <div class="result-reasons" id="result-reasons">
+            <!-- 動的に挿入 -->
+          </div>
+
+          <div class="result-actions">
+            <a id="result-primary-link" href="/articles/" class="btn btn-primary btn-lg btn-block">詳細記事を読む</a>
+            <a id="result-secondary-link" href="/articles/" class="btn btn-secondary btn-lg btn-block">他の記事も見る</a>
+          </div>
+
+          <button class="btn btn-outline diagnosis-restart" type="button">
+            もう一度診断する
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 進捗バー -->
+    <div class="diagnosis-progress" aria-label="診断進捗">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width: 33.33%"></div>
+      </div>
+      <div class="progress-labels">
+        <span class="active" data-step="1">目的</span>
+        <span data-step="2">予算</span>
+        <span data-step="3">機能</span>
+        <span data-step="4">結果</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .diagnosis-section {
+    background: var(--color-bg);
+  }
+
+  .diagnosis-flow {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .diagnosis-step {
+    animation: fadeInUp var(--transition-normal) ease;
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+  }
+
+  .step-number {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-primary);
+    color: white;
+    font-weight: 800;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+  }
+
+  .step-title {
+    font-size: var(--text-xl);
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .step-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 640px) {
+    .step-options {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .option-card {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--color-bg-white);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-align: left;
+  }
+
+  .option-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .option-card:focus-within {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--color-focus-ring);
+  }
+
+  .option-card[aria-checked="true"] {
+    border-color: var(--color-primary);
+    background: var(--gradient-primary-subtle);
+    box-shadow: var(--shadow-md);
+  }
+
+  .option-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+    color: white;
+  }
+
+  .option-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .option-icon span {
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .option-icon.creative { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+  .option-icon.development { background: linear-gradient(135deg, #6b5bff, #8b5cf6); }
+  .option-icon.business { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
+  .option-icon.learning { background: linear-gradient(135deg, #00c9a7, #10b981); }
+  .option-icon.free { background: linear-gradient(135deg, #6b7280, #9ca3af); }
+  .option-icon.standard { background: linear-gradient(135deg, #6b5bff, #8b5cf6); }
+  .option-icon.premium { background: linear-gradient(135deg, #a855f7, #ec4899); }
+  .option-icon.enterprise { background: linear-gradient(135deg, #1f2937, #374151); }
+  .option-icon.context { background: linear-gradient(135deg, #6b5bff, #8b5cf6); }
+  .option-icon.integration { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
+  .option-icon.api { background: linear-gradient(135deg, #00c9a7, #10b981); }
+  .option-icon.notebooklm { background: linear-gradient(135deg, #f59e0b, #f97316); }
+
+  .option-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .option-label {
+    display: block;
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: var(--space-xs);
+  }
+
+  .option-desc {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  /* 結果表示 */
+  .diagnosis-result {
+    animation: fadeInUp var(--transition-normal) ease;
+  }
+
+  .result-card {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .result-header {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+  }
+
+  .result-badge {
+    display: inline-block;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: var(--space-xs) var(--space-md);
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-md);
+  }
+
+  .result-title {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-sm);
+  }
+
+  .result-subtitle {
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  .result-plan {
+    background: var(--gradient-primary-subtle);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-xl);
+    text-align: center;
+  }
+
+  .result-plan-name {
+    font-size: var(--text-xl);
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .result-plan-price {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xl);
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: var(--space-sm) 0;
+  }
+
+  .result-plan-desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  .result-reasons {
+    margin-bottom: var(--space-xl);
+  }
+
+  .result-reasons h4 {
+    font-size: var(--text-base);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    color: var(--color-text);
+  }
+
+  .reason-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .reason-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .reason-list li::before {
+    content: '✓';
+    color: var(--color-success);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+  }
+
+  .diagnosis-restart {
+    width: 100%;
+  }
+
+  /* 進捗バー */
+  .diagnosis-progress {
+    max-width: 640px;
+    margin: var(--space-2xl) auto 0;
+    padding: 0 var(--space-md);
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-bottom: var(--space-md);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    transition: width var(--transition-normal) ease;
+  }
+
+  .progress-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .progress-labels span {
+    transition: color var(--transition-fast), font-weight var(--transition-fast);
+  }
+
+  .progress-labels span.active {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  // 診断ロジック
+  const diagnosisData = {
+    creative: {
+      free: {
+        context: { plan: '無料版 + AI Studio', price: '¥0', desc: 'Imagen 3は非対応。まずはテキストベースのプロンプト設計から。', reasons: ['無料でGemini 2.0 Flashが利用可能', 'AI Studioでプロンプト実験が可能', 'NotebookLMでアイデア整理が可能'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        integration: { plan: '無料版 + AI Studio', price: '¥0', desc: 'Googleアプリ連携は有料プランのみ。NotebookLMで素材整理から。', reasons: ['無料版でもNotebookLMが利用可能', 'AI Studioでプロンプト最適化', '有料プラン検討前に機能を確認'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+        api: { plan: '無料版 + AI Studio', price: '¥0 (+従量)', desc: '無料枠でAPI実験可能。Veo 2/Imagen 3 APIは別途Vertex AI契約必要。', reasons: ['日1,500リクエストまで無料', 'Function Calling等の先進機能も利用可能', '本格運用時は有料プランへ'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        notebooklm: { plan: '無料版 NotebookLM', price: '¥0', desc: '無料版でも基本機能はフル活用可能。音声概要はPlus(有料)限定。', reasons: ['ノートブック無制限作成可能', 'ソース最大50個、各50万語まで', 'まずは無料版でワークフロー構築'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+      },
+      standard: {
+        context: { plan: 'Google AI Pro', price: '¥2,900/月', desc: '200万トークンで大量の参考資料を一度に処理。Imagen 3基本利用可。', reasons: ['200万トークンで教科書・資料まるごと', 'Imagen 3で画像生成が基本利用可能', 'Googleアプリ連携で資料アクセス容易'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        integration: { plan: 'Google AI Pro', price: '¥2,900/月', desc: 'Gmail/Docs/Sheets/YouTube連携で制作ワークフローが劇的効率化。', reasons: ['主要Googleアプリと完全連携', 'YouTube分析・台本作成が効率的', 'ドライブ内素材を直接参照可能'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        api: { plan: 'Google AI Pro', price: '¥2,900/月', desc: '標準クォータでAPI開発が快適。Vertex AI連携は別途契約。', reasons: ['安定したAPIアクセス・優先度', '200万トークンの長文コンテキスト', 'コード実行環境でデータ分析も可能'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        notebooklm: { plan: 'Google AI Pro (NotebookLM Plus)', price: '¥2,900/月', desc: 'NotebookLM Plusで音声概要・大容量ノート・共同編集が可能。', reasons: ['音声概要で移動中も学習可能', 'ノートブック容量・ソース数が大幅拡張', 'チーム共同編集でグループ学習も効率的'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+      },
+      premium: {
+        context: { plan: 'Google AI Ultra', price: '¥4,980/月', desc: '最高性能モデル+200万トークンで最も複雑なクリエイティブ作業に対応。', reasons: ['Gemini 2.5 Ultra等の最高性能モデル', 'Veo 2で高品質動画生成が可能', 'Imagen 3無制限・最高品質'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        integration: { plan: 'Google AI Ultra', price: '¥4,980/月', desc: '全Googleアプリ連携+最高性能でプロ級の制作環境を構築。', reasons: ['全Googleアプリ(YouTube含む)完全連携', 'Veo 2で動画制作・YouTube最適化', '優先アクセスで混雑時も快適'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        api: { plan: 'Google AI Ultra', price: '¥4,980/月', desc: '最高優先度APIクォータ+Vertex AI連携で本番運用・大規模開発に最適。', reasons: ['API最高優先度・大容量クォータ', 'Vertex AIエンタープライズ機能連携可', '本番環境レベルの安定性・SLA'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        notebooklm: { plan: 'Google AI Ultra (NotebookLM Plus)', price: '¥4,980/月', desc: 'NotebookLM Plusフル機能+最高性能モデルで究極の学習・研究環境。', reasons: ['NotebookLM Plus全機能利用可能', '最高性能モデルで複雑な論文も深く理解', '音声概要・大容量・共同編集すべて対応'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+      },
+      enterprise: {
+        context: { plan: 'Google AI Ultra / Vertex AI', price: '¥4,980〜/月', desc: 'UltraプランまたはVertex AI直接契約でエンタープライズ級の動画・画像生成。', reasons: ['最高性能モデル・Veo 2/Imagen 3フル活用', 'Vertex AIでスケーラブルな本番運用', 'エンタープライズサポート・SLA対応'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        integration: { plan: 'Google AI Ultra / Vertex AI', price: '¥4,980〜/月', desc: '全機能無制限+エンタープライズ連携で組織レベルの制作基盤に。', reasons: ['組織全体でのGoogle Workspace連携', '管理者コントロール・監査ログ', 'カスタムモデル・ファインチューニング対応'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        api: { plan: 'Vertex AI (推奨)', price: '従量課金制', desc: '本格的なAPI事業・大規模システムはVertex AI直接契約が最適。', reasons: ['無制限のスケーラビリティ・クォータ', 'エンタープライズSLA・サポート', 'プライベートエンドポイント・VPC対応'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        notebooklm: { plan: 'Google AI Ultra / NotebookLM Enterprise', price: '¥4,980〜/月', desc: '組織レベルの知識管理・学習基盤としてNotebookLMをフル活用。', reasons: ['組織内ナレッジベースとして展開可能', 'アクセス制御・監査・コンプライアンス対応', 'カスタム研修・ナレッジ共有ワークフロー'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+      },
+    },
+    development: {
+      free: {
+        context: { plan: '無料版 + AI Studio', price: '¥0', desc: '無料枠でコード生成・デバッグ・API実験が十分可能。', reasons: ['Gemini 2.0 Flashで高速なコード生成', '日1,500リクエストの無料API枠', 'コード実行環境でその場で検証'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        integration: { plan: '無料版 + AI Studio', price: '¥0', desc: 'Drive連携は有料のみだが、コードベースのファイルは直接貼付けで対応。', reasons: ['コードスニペット・ファイル直接入力可能', 'NotebookLMで技術ドキュメント整理', 'まずは無料で開発ワークフロー構築'], primaryLink: '/articles/gemini-vs-claude-coding/', secondaryLink: '/articles/' },
+        api: { plan: '無料版 + AI Studio', price: '¥0 (+従量)', desc: 'Function Calling、JSONモード、コード実行など先進機能を無料枠で検証。', reasons: ['全API機能が無料枠で利用可能', 'プロトタイプ・検証に最適', '本格運用前にコストゼロで検証'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        notebooklm: { plan: '無料版 NotebookLM', price: '¥0', desc: '技術ドキュメント・API仕様書・チュートリアルをノートブック化して高速参照。', reasons: ['大量の技術文書を一括取り込み', 'クロスリファレンス検索で即座に解決', '学習ノートとして継続的に蓄積'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+      },
+      standard: {
+        context: { plan: 'Google AI Pro', price: '¥2,900/月', desc: '200万トークンで大規模コードベース・モノレポ全体をコンテキストに。', reasons: ['大規模リポジトリまるごと解析可能', '長い会話履歴を維持した継続開発', 'Gemini 2.5 Proの高度な推論力'], primaryLink: '/articles/gemini-vs-claude-coding/', secondaryLink: '/articles/' },
+        integration: { plan: 'Google AI Pro', price: '¥2,900/月', desc: 'Drive/Gmail連携で仕様書・議事録・コードレビューをシームレス参照。', reasons: ['仕様書・設計書をDriveから直接参照', 'Gmailの技術議論をコンテキストに', 'Sheetsでタスク管理と連携'], primaryLink: '/articles/gemini-vs-claude-coding/', secondaryLink: '/articles/' },
+        api: { plan: 'Google AI Pro', price: '¥2,900/月', desc: '安定したAPIアクセスでCI/CDパイプライン・自動コードレビューに組み込み可能。', reasons: ['標準クォータで継続的インテグレーション対応', 'コード実行環境で自動テスト生成', 'Function Callingでツール連携自動化'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        notebooklm: { plan: 'Google AI Pro (NotebookLM Plus)', price: '¥2,900/月', desc: '技術スタック別ノートブックでチーム知識ベースを構築。音声概要で通勤中もキャッチアップ。', reasons: ['チーム共有ノートブックでナレッジ共有', '音声概要で移動中に技術キャッチアップ', '大容量ソースで膨大なドキュメント対応'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+      },
+      premium: {
+        context: { plan: 'Google AI Ultra', price: '¥4,980/月', desc: '最高性能モデルでアーキテクチャ設計・リファクタリング・複雑なデバッグに対応。', reasons: ['Gemini 2.5 Ultraの最高推論力', '最も複雑なシステム設計判断を支援', '優先アクセスで開発フロー途切れなし'], primaryLink: '/articles/gemini-vs-claude-coding/', secondaryLink: '/articles/' },
+        integration: { plan: 'Google AI Ultra', price: '¥4,980/月', desc: '全Googleアプリ連携で設計〜実装〜運用までエンドツーエンドでAI活用。', reasons: ['設計書・コード・監視ログを横断参照', 'YouTube技術動画もコンテキストに', '最高優先度で大規模開発も快適'], primaryLink: '/articles/gemini-vs-claude-coding/', secondaryLink: '/articles/' },
+        api: { plan: 'Google AI Ultra / Vertex AI', price: '¥4,980〜/月', desc: '大規模本番システムへの組み込みはVertex AI併用がベストプラクティス。', reasons: ['最高優先度API・エンタープライズSLA', 'Vertex AIでモデルデプロイ・監視', 'カスタムファインチューニング対応'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        notebooklm: { plan: 'Google AI Ultra (NotebookLM Plus)', price: '¥4,980/月', desc: '組織レベルの技術ナレッジベースとしてNotebookLMをフル活用。', reasons: ['チーム全体の技術資産を一元管理', '最高性能モデルで複雑な技術文書も深く理解', 'オンボーディング・技術継承を自動化'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+      },
+      enterprise: {
+        context: { plan: 'Google AI Ultra / Vertex AI', price: '¥4,980〜/月', desc: 'エンタープライズ開発環境にはVertex AI直接契約が標準。', reasons: ['完全マネージド・スケーラブルなML基盤', 'カスタムモデル・プライベートエンドポイント', 'コンプライアンス・監査・ガバナンス対応'], primaryLink: '/articles/gemini-vs-claude-coding/', secondaryLink: '/articles/' },
+        integration: { plan: 'Google AI Ultra / Vertex AI', price: '¥4,980〜/月', desc: 'Google Workspace全体連携+Vertex AIで組織横断の開発生産性向上。', reasons: ['組織全体のナレッジをAIで横断活用', '管理者コントロール・アクセス制御', 'カスタムワークフロー・自動化パイプライン'], primaryLink: '/articles/gemini-vs-claude-coding/', secondaryLink: '/articles/' },
+        api: { plan: 'Vertex AI (本番推奨)', price: '従量課金制', desc: 'ミッションクリティカルな本番APIはVertex AI一択。', reasons: ['99.9% SLA・エンタープライズサポート', '無制限スケーリング・リージョン選択', 'モデルバージョニング・A/Bテスト・カナリア'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        notebooklm: { plan: 'NotebookLM Enterprise', price: '別途見積もり', desc: '組織公式のナレッジベースとして展開。ガバナンス・コンプライアンス対応。', reasons: ['組織ポリシー準拠のアクセス制御', '監査ログ・データガバナンス機能', 'SSO・SCIM・VPCサービス制御'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+      },
+    },
+    business: {
+      free: {
+        context: { plan: '無料版', price: '¥0', desc: '基本的な文書作成・要約・メール下書きに無料版で十分対応可能。', reasons: ['Gemini 2.0 Flashで高速な文書生成', 'NotebookLMで会議録・資料の要約', 'まずは無料で業務効率化を体験'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        integration: { plan: '無料版', price: '¥0', desc: 'Googleアプリ連携は有料のみ。コピペベースでまずは運用テスト。', reasons: ['無料版でもテキスト入力で文書作成可能', 'NotebookLMで社内ドキュメント検索', '効果実感後に有料プラン検討'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        api: { plan: '無料版 + AI Studio', price: '¥0 (+従量)', desc: '業務自動化のプロトタイプ検証に無料API枠を活用。', reasons: ['日1,500リクエストで自動化検証', 'Gmail/Sheets APIと組み合わせ可能', 'ROI試算後に本格導入判断'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        notebooklm: { plan: '無料版 NotebookLM', price: '¥0', desc: '社内マニュアル・規程・過去資料をノートブック化して即座に検索。', reasons: ['社内文書を一括取り込み・横断検索', '新人オンボーディング資料として活用', 'コストゼロでナレッジベース構築'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+      },
+      standard: {
+        context: { plan: 'Google AI Pro', price: '¥2,900/月', desc: '200万トークンで長大な契約書・仕様書・議事録を一度に処理。', reasons: ['長文ドキュメントをまるごと解析', '複数資料のクロスリファレンス比較', 'Gemini 2.5 Proの高精度要約・抽出'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        integration: { plan: 'Google AI Pro', price: '¥2,900/月', desc: 'Gmail/Docs/Sheets/Drive完全連携でドキュメントワークフローが劇的効率化。', reasons: ['メール下書き・返信をGmail内で生成', 'Docsで文書構成・推敲・翻訳を支援', 'Sheetsでデータ分析・関数生成・可視化'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        api: { plan: 'Google AI Pro', price: '¥2,900/月', desc: '定型業務の自動化スクリプトをAPIで構築・運用。', reasons: ['安定したAPIで日次・週次バッチ処理', 'Function Callingで社内ツール連携', 'コストパフォーマンスに優れる'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        notebooklm: { plan: 'Google AI Pro (NotebookLM Plus)', price: '¥2,900/月', desc: '部署横断のナレッジベース構築。音声概要で移動中に資料キャッチアップ。', reasons: ['チーム共有ノートブックで情報共有', '音声概要で通勤時間を学習に', '大容量で膨大な社内文書を管理'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+      },
+      premium: {
+        context: { plan: 'Google AI Ultra', price: '¥4,980/月', desc: '最高性能で複雑な契約審査・戦略立案・多言語対応までカバー。', reasons: ['最高推論力で法的・戦略的判断を支援', 'Veo 2で社内研修動画・プレゼン動画作成', '優先アクセスで締切前も安心'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        integration: { plan: 'Google AI Ultra', price: '¥4,980/月', desc: '全Googleアプリ+最高性能でエグゼクティブレベルのドキュメントワーク実現。', reasons: ['全アプリ(YouTube含む)シームレス連携', '動画生成で社内外向けコンテンツ内製化', '最高優先度でミッションクリティカル業務対応'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        api: { plan: 'Google AI Ultra / Vertex AI', price: '¥4,980〜/月', desc: '全社横断の業務自動化基盤としてAPIを本格展開。', reasons: ['大容量クォータで全社利用をカバー', 'Vertex AIでガバナンス・監視・運用', 'カスタムモデルで業務特化チューニング'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        notebooklm: { plan: 'Google AI Ultra (NotebookLM Plus)', price: '¥4,980/月', desc: '組織のナレッジハブとしてNotebookLMをフル機能展開。', reasons: ['全社ナレッジベースとして機能', '音声概要で経営層も効率キャッチアップ', '最高性能で専門的文書も深く理解'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+      },
+      enterprise: {
+        context: { plan: 'Google AI Ultra / Vertex AI / Workspace', price: '¥4,980〜/月', desc: 'Google Workspaceアドオン・Vertex AIで組織公式のAI基盤として導入。', reasons: ['Workspaceネイティブ統合・管理コンソール', 'データガバナンス・コンプライアンス対応', 'カスタムモデルで業務特化・ファインチューニング'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        integration: { plan: 'Google Workspace + Vertex AI', price: '別途見積もり', desc: '組織全体のGoogle WorkspaceにAIをネイティブ統合。', reasons: ['全従業員が日常ツールでAI活用可能', '管理者によるポリシー・アクセス制御', '監査ログ・データリージョン・暗号化管理'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        api: { plan: 'Vertex AI (エンタープライズ)', price: '従量課金制', desc: 'ミッションクリティカルな全社システム連携はVertex AI直接契約。', reasons: ['エンタープライズSLA・専任サポート', 'プライベート接続・VPC・データ主権', 'モデルガバナンス・ライフサイクル管理'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        notebooklm: { plan: 'NotebookLM Enterprise', price: '別途見積もり', desc: '公式ナレッジマネジメントシステムとして展開。', reasons: ['組織ポリシー準拠・アクセス制御・監査', '機密情報保護・DLP・保持ポリシー', 'SSO・SCIM・VPCサービス制御対応'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+      },
+    },
+    learning: {
+      free: {
+        context: { plan: '無料版 + NotebookLM', price: '¥0', desc: '学生に最強のコスパ。教科書・論文をNotebookLMに入れて無料で高速学習。', reasons: ['NotebookLM無料版でノートブック無制限', 'ソース50個・各50万語まで対応', 'Gemini 2.0 Flashで質問・要約・問題生成'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+        integration: { plan: '無料版 + NotebookLM', price: '¥0', desc: 'Drive連携は有料だが、PDF・テキストを直接アップロードで代替可能。', reasons: ['授業資料・教科書PDFを直接取り込み', 'Google検索連携で最新情報も補完', 'まずは無料で学習ワークフロー確立'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+        api: { plan: '無料版 + AI Studio', price: '¥0', desc: 'プログラミング学習・課題支援に無料API枠を活用。', reasons: ['コード生成・解説・デバッグ支援', '日1,500リクエストで学習用途は十分', 'Function Callingで学習ツール自作も'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        notebooklm: { plan: '無料版 NotebookLM (最推奨)', price: '¥0', desc: '学生の学習には無料版NotebookLMがコスパ最強。音声概要以外はほぼフル機能。', reasons: ['ノートブック・ソース数無制限(実質)', 'クロスリファレンスで関連概念を自動発見', '学習ガイド・問題集・用語集を自動生成'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+      },
+      standard: {
+        context: { plan: 'Google AI Pro', price: '¥2,900/月', desc: '200万トークンで専門書・論文複数冊を同時並行で深く理解。', reasons: ['専門書・教科書複数をまるごとコンテキスト', '長期間の学習履歴を維持した継続対話', 'Gemini 2.5 Proの深い推論で難解概念も克服'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        integration: { plan: 'Google AI Pro', price: '¥2,900/月', desc: 'Drive/Classroom連携で授業資料・課題・ノートをシームレス管理。', reasons: ['Drive内の全学習資料を横断検索・参照', 'Gmailで教授・TAとのやり取りもコンテキストに', 'Sheetsで学習進捗・成績管理を自動化'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        api: { plan: 'Google AI Pro', price: '¥2,900/月', desc: '研究・卒業制作レベルのコード支援・データ分析に安定APIを活用。', reasons: ['大規模データセット分析・可視化支援', '研究コードのアーキテクチャ設計・レビュー', '実験自動化・ログ解析・レポート生成'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        notebooklm: { plan: 'Google AI Pro (NotebookLM Plus)', price: '¥2,900/月', desc: '音声概要で通学・バイトの移動時間を学習に。大容量で研究資料も一括管理。', reasons: ['音声概要で「ながら学習」が可能', '研究論文・データセット大量取り込み', '共同編集でゼミ・研究室内共有も可能'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+      },
+      premium: {
+        context: { plan: 'Google AI Ultra', price: '¥4,980/月', desc: '最高性能で博士級の研究・複雑な理論構築・学際的統合まで支援。', reasons: ['最高推論モデルで未解決問題へのアプローチ', '学際的な複数分野の文献を横断統合', '優先アクセスで締切・発表前も安心'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        integration: { plan: 'Google AI Ultra', price: '¥4,980/月', desc: '研究データ・論文・動画講義すべてを最高性能で横断活用。', reasons: ['YouTube講義動画もコンテキストに取り込み', 'Veo 2で研究発表用動画・可視化を内製', '全Googleアプリで研究ライフサイクル管理'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        api: { plan: 'Google AI Ultra / Vertex AI', price: '¥4,980〜/月', desc: '大規模シミュレーション・実験自動化・論文執筆支援にフル活用。', reasons: ['大規模計算・シミュレーション支援', 'Vertex AIで実験パイプライン構築', '論文ドラフト自動生成・査読対応支援'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        notebooklm: { plan: 'Google AI Ultra (NotebookLM Plus)', price: '¥4,980/月', desc: '究極の研究アシスタント。音声概要・大容量・最高モデルで研究効率最大化。', reasons: ['最高性能モデルで専門論文を深く理解', '研究ノート・実験ログ・文献を一元管理', '共同編集で共著者・指導教員とシームレス'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+      },
+      enterprise: {
+        context: { plan: 'Google AI Ultra / Vertex AI', price: '¥4,980〜/月', desc: '研究機関・大学向けエンタープライズ契約で組織レベルの研究基盤に。', reasons: ['研究データのガバナンス・倫理審査対応', '共同研究機関間でのセキュアなデータ共有', 'HPC・クアンタムコンピューティング連携'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        integration: { plan: 'Google Workspace for Education + Vertex AI', price: '別途見積もり', desc: '大学・研究機関全体のGoogle WorkspaceにAIをネイティブ統合。', reasons: ['全学生・教職員が日常ツールでAI活用', 'FERPA・GDPR・研究倫理準拠のデータ管理', 'カスタムモデルで専門分野特化チューニング'], primaryLink: '/articles/gemini-plans-comparison/', secondaryLink: '/articles/' },
+        api: { plan: 'Vertex AI (研究機関向け)', price: '従量/契約制', desc: '大規模計算・シミュレーション・AI研究基盤としてVertex AI直接契約。', reasons: ['TPU/GPUクラスタ・分散学習基盤', 'モデルレジストリ・実験追跡・再現性', '研究助成金・予算管理・コスト最適化'], primaryLink: '/articles/gemini-api-free-tier/', secondaryLink: '/articles/' },
+        notebooklm: { plan: 'NotebookLM Enterprise', price: '別途見積もり', desc: '機関公式のナレッジマネジメント・研究アーカイブとして展開。', reasons: ['研究データ・成果物の長期保存・継承', '機関リポジトリ・オープンサイエンス連携', 'ガバナンス・アクセス制御・監査完全対応'], primaryLink: '/articles/notebooklm-workflow/', secondaryLink: '/articles/' },
+      },
+    },
+  };
+
+  // 状態管理
+  let currentStep = 1;
+  let answers = { purpose: '', budget: '', feature: '' };
+
+  const steps = ['purpose', 'budget', 'feature'];
+  const stepElements = steps.map(s => document.getElementById(`step-${s}`));
+  const resultElement = document.getElementById('diagnosis-result');
+  const progressFill = document.getElementById('progress-fill');
+  const progressLabels = document.querySelectorAll('.progress-labels span');
+
+  // オプションカードのクリック処理
+  document.querySelectorAll('.option-card').forEach(card => {
+    card.addEventListener('click', () => handleOptionClick(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        handleOptionClick(card);
+      }
+    });
+  });
+
+  function handleOptionClick(card) {
+    const step = card.closest('.diagnosis-step').id.replace('step-', '');
+    const value = card.dataset.value;
+
+    // 同ステップ内の他カードをリセット
+    card.closest('.step-options').querySelectorAll('.option-card').forEach(c => {
+      c.setAttribute('aria-checked', 'false');
+      c.removeAttribute('aria-selected');
+    });
+
+    // 選択状態に
+    card.setAttribute('aria-checked', 'true');
+    card.setAttribute('aria-selected', 'true');
+
+    // 回答記録
+    answers[step] = value;
+
+    // 次のステップへ
+    setTimeout(() => goToNextStep(), 300);
+  }
+
+  function goToNextStep() {
+    if (currentStep < steps.length) {
+      // 現在のステップを非表示
+      stepElements[currentStep - 1].hidden = true;
+
+      // 次のステップを表示
+      currentStep++;
+      stepElements[currentStep - 1].hidden = false;
+
+      // 進捗更新
+      updateProgress();
+    } else {
+      // 結果表示
+      showResult();
+    }
+  }
+
+  function updateProgress() {
+    const progress = (currentStep / (steps.length + 1)) * 100;
+    progressFill.style.width = `${progress}%`;
+
+    progressLabels.forEach((label, index) => {
+      if (index + 1 <= currentStep) {
+        label.classList.add('active');
+      } else {
+        label.classList.remove('active');
+      }
+    });
+  }
+
+  function showResult() {
+    // 全ステップ非表示
+    stepElements.forEach(el => el.hidden = true);
+
+    // 結果計算
+    const { purpose, budget, feature } = answers;
+    const result = diagnosisData[purpose]?.[budget]?.[feature] || diagnosisData[purpose]?.[budget]?.context;
+
+    if (!result) {
+      console.error('Result not found for:', answers);
+      return;
+    }
+
+    // 結果表示
+    document.getElementById('result-title').textContent = getResultTitle(purpose, budget);
+    document.getElementById('result-subtitle').textContent = getResultSubtitle(purpose, budget, feature);
+
+    document.getElementById('result-plan').innerHTML = `
+      <div class="result-plan-name">${result.plan}</div>
+      <div class="result-plan-price">${result.price}</div>
+      <div class="result-plan-desc">${result.desc}</div>
+    `;
+
+    document.getElementById('result-reasons').innerHTML = `
+      <h4>このプランがおすすめの理由</h4>
+      <ul class="reason-list">
+        ${result.reasons.map(r => `<li>${r}</li>`).join('')}
+      </ul>
+    `;
+
+    document.getElementById('result-primary-link').href = result.primaryLink;
+    document.getElementById('result-primary-link').textContent = getPrimaryLinkText(purpose);
+    document.getElementById('result-secondary-link').href = result.secondaryLink;
+
+    // 結果表示
+    resultElement.hidden = false;
+
+    // 進捗完了
+    progressFill.style.width = '100%';
+    progressLabels.forEach(l => l.classList.add('active'));
+  }
+
+  function getResultTitle(purpose, budget) {
+    const purposeLabels = {
+      creative: 'クリエイティブ制作',
+      development: 'プログラミング開発',
+      business: 'ビジネス・文書業務',
+      learning: '学習・情報整理',
+    };
+    const budgetLabels = {
+      free: '無料で始める',
+      standard: '標準プランで',
+      premium: '最高性能で',
+      enterprise: 'エンタープライズで',
+    };
+    return `${purposeLabels[purpose]}を${budgetLabels[budget]}実現`;
+  }
+
+  function getResultSubtitle(purpose, budget, feature) {
+    const featureLabels = {
+      context: '長文・大量ドキュメント処理を重視',
+      integration: 'Googleアプリ連携を重視',
+      api: 'API・自動化を重視',
+      notebooklm: 'NotebookLM活用を重視',
+    };
+    return featureLabels[feature] || '最適なプランをご提案';
+  }
+
+  function getPrimaryLinkText(purpose) {
+    const links = {
+      creative: 'プラン詳細比較を読む',
+      development: '開発ワークフロー比較を読む',
+      business: 'プラン詳細比較を読む',
+      learning: 'NotebookLM活用術を読む',
+    };
+    return links[purpose] || '詳細記事を読む';
+  }
+
+  // リスタート
+  document.querySelector('.diagnosis-restart')?.addEventListener('click', () => {
+    currentStep = 1;
+    answers = { purpose: '', budget: '', feature: '' };
+
+    // 全カードリセット
+    document.querySelectorAll('.option-card').forEach(c => {
+      c.setAttribute('aria-checked', 'false');
+      c.removeAttribute('aria-selected');
+    });
+
+    // ステップ1表示
+    stepElements.forEach((el, i) => el.hidden = i !== 0);
+    resultElement.hidden = true;
+
+    // 進捗リセット
+    updateProgress();
+  });
+</script>

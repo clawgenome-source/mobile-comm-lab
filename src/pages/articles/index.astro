@@ -1,0 +1,293 @@
+---
+// articles/index.astro - 検証記事一覧ページ（Content Collection & siteConfig連動）
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { siteConfig } from '../../config/site.config';
+
+const entries = (await getCollection('articles', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime()
+);
+
+// 既存Gemini静的記事（ai-cost-hack-labテーマ時のみ補助表示）
+const legacyArticles =
+  siteConfig.id === 'ai-cost-hack-lab'
+    ? [
+        {
+          title: 'Google AI Pro / Ultra / 無料版 徹底比較と選び方',
+          description:
+            '3つのプランの料金・機能・モデル性能を実測値ベースで比較。あなたの用途に最適なプランが3分でわかります。',
+          href: '/articles/gemini-plans-comparison/',
+          category: 'プラン比較',
+          categorySlug: 'plans',
+          categoryColor: 'primary' as const,
+          updatedDate: '2025-01-15',
+          readTime: '12分',
+        },
+        {
+          title: 'Google AI Studio無料枠・APIキー活用とコスト最適化ガイド',
+          description:
+            '日1,500リクエストの無料枠を最大限活用する設定術、Function Calling実装例、本番移行時のコスト試算まで。',
+          href: '/articles/gemini-api-free-tier/',
+          category: 'API・コスト最適化',
+          categorySlug: 'api',
+          categoryColor: 'secondary' as const,
+          updatedDate: '2025-01-12',
+          readTime: '15分',
+        },
+        {
+          title: 'NotebookLMとGemini連携による情報整理・学習時短術',
+          description:
+            '音声概要生成、クロスリファレンス検索、学習ガイド自動作成など、NotebookLMの実践ワークフローを完全解説。',
+          href: '/articles/notebooklm-workflow/',
+          category: '情報整理・学習',
+          categorySlug: 'notebooklm',
+          categoryColor: 'success' as const,
+          updatedDate: '2025-01-10',
+          readTime: '18分',
+        },
+        {
+          title: 'GeminiとClaude Codeの使い分け・開発ワークフロー比較',
+          description:
+            '実務開発で両方を併用してわかった、得意分野の棲み分け。コード生成・リファクタ・デバッグ・設計の実測比較。',
+          href: '/articles/gemini-vs-claude-coding/',
+          category: 'AI開発ツール比較',
+          categorySlug: 'coding',
+          categoryColor: 'warning' as const,
+          updatedDate: '2025-01-08',
+          readTime: '20分',
+        },
+      ]
+    : [];
+
+const allArticles = [
+  ...entries.map((entry) => ({
+    title: entry.data.title,
+    description: entry.data.description,
+    href: `/articles/${entry.id}/`,
+    category: entry.data.category,
+    categorySlug: entry.data.categorySlug,
+    categoryColor: entry.data.categoryColor,
+    updatedDate: (entry.data.updatedDate || entry.data.pubDate).toISOString().slice(0, 10),
+    readTime: entry.data.readTime,
+  })),
+  ...legacyArticles,
+];
+
+const breadcrumbs = [
+  { name: 'ホーム', href: '/' },
+  { name: '検証記事一覧', href: '/articles/' },
+];
+---
+
+<Layout
+  title="検証記事一覧"
+  currentPath="/articles/"
+  description={`${siteConfig.siteName}の比較・実測検証記事一覧。${siteConfig.tagline}`}
+  breadcrumbs={breadcrumbs}
+>
+  <section class="page-header" aria-labelledby="page-title">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="パンくずリスト">
+        <ol>
+          <li><a href="/">ホーム</a></li>
+          <li aria-current="page">検証記事一覧</li>
+        </ol>
+      </nav>
+      <h1 id="page-title" class="page-title">検証記事一覧</h1>
+      <p class="page-description">{siteConfig.tagline}</p>
+    </div>
+  </section>
+
+  <section class="articles-main section" aria-label="記事絞り込みと一覧">
+    <div class="container">
+      <!-- カテゴリフィルタ -->
+      <div class="category-filter" aria-label="カテゴリで絞り込み">
+        <button class="filter-btn active" type="button" data-category="all" aria-pressed="true">すべて</button>
+        {siteConfig.categories.map((cat) => (
+          <button class="filter-btn" type="button" data-category={cat.slug} aria-pressed="false">
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      <!-- 記事グリッド -->
+      <div class="articles-grid grid grid-cols-1 md:grid-cols-2" role="list" id="articles-grid">
+        {allArticles.map((article) => (
+          <div class="article-item" data-category={article.categorySlug} role="listitem">
+            <ArticleCard
+              title={article.title}
+              description={article.description}
+              href={article.href}
+              category={article.category}
+              categoryColor={article.categoryColor}
+              updatedDate={article.updatedDate}
+              readTime={article.readTime}
+            />
+          </div>
+        ))}
+      </div>
+
+      <!-- 絞り込み結果なしメッセージ -->
+      <div class="no-results" hidden>
+        <p>該当するカテゴリの記事が見つかりませんでした</p>
+        <button class="btn btn-secondary" type="button" id="reset-filter">すべて表示</button>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-header {
+    background: var(--color-bg-white);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-2xl) 0;
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+  }
+
+  .breadcrumb a {
+    color: var(--color-text-secondary);
+  }
+
+  .breadcrumb li[aria-current='page'] {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .breadcrumb li:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  .page-title {
+    font-size: var(--text-3xl);
+    font-weight: 800;
+    margin-bottom: var(--space-sm);
+  }
+
+  .page-description {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  .articles-main {
+    background: var(--color-bg);
+  }
+
+  .category-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    justify-content: center;
+    margin-bottom: var(--space-2xl);
+  }
+
+  .filter-btn {
+    padding: var(--space-sm) var(--space-lg);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+  }
+
+  .filter-btn:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    background: var(--gradient-primary-subtle);
+  }
+
+  .filter-btn.active,
+  .filter-btn[aria-pressed='true'] {
+    color: #ffffff;
+    background: var(--gradient-primary);
+    border-color: transparent;
+    box-shadow: var(--shadow-md);
+  }
+
+  .articles-grid {
+    gap: var(--space-lg);
+  }
+
+  .article-item.hidden {
+    display: none;
+  }
+
+  .no-results {
+    text-align: center;
+    padding: var(--space-3xl);
+    color: var(--color-text-muted);
+  }
+
+  .no-results p {
+    margin-bottom: var(--space-lg);
+    font-size: var(--text-lg);
+  }
+
+  @media (max-width: 640px) {
+    .category-filter {
+      gap: var(--space-xs);
+    }
+
+    .filter-btn {
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--text-xs);
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const articleItems = document.querySelectorAll<HTMLElement>('.article-item');
+    const noResults = document.querySelector<HTMLElement>('.no-results');
+    const resetFilter = document.getElementById('reset-filter');
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const category = btn.dataset.category;
+
+        filterBtns.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+
+        let visibleCount = 0;
+        articleItems.forEach((item) => {
+          if (category === 'all' || item.dataset.category === category) {
+            item.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+
+        if (noResults) {
+          noResults.hidden = visibleCount > 0;
+        }
+      });
+    });
+
+    resetFilter?.addEventListener('click', () => {
+      const allBtn = document.querySelector<HTMLButtonElement>('.filter-btn[data-category="all"]');
+      allBtn?.click();
+    });
+  });
+</script>

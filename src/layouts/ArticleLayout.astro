@@ -1,0 +1,468 @@
+---
+// ArticleLayout.astro - .md / .mdx 記事共通レイアウト（PR表記・目次・運営者プロフィール・関連記事）
+import type { MarkdownHeading } from 'astro';
+import { getCollection } from 'astro:content';
+import Layout from './Layout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { siteConfig, type CategoryColor } from '../config/site.config';
+
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  updatedDate?: Date;
+  category: string;
+  categoryColor?: CategoryColor;
+  tags?: string[];
+  readTime?: string;
+  ogImage?: string;
+  isPr?: boolean;
+  author?: string;
+  currentPath: string;
+  currentSlug: string;
+  headings?: MarkdownHeading[];
+}
+
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  category,
+  categoryColor = 'primary',
+  tags = [],
+  readTime,
+  ogImage,
+  isPr = true,
+  author = siteConfig.author.name,
+  currentPath,
+  currentSlug,
+  headings = [],
+} = Astro.props;
+
+const resolvedAuthor = (author && author.trim()) || siteConfig.author.name;
+const resolvedOgImage = (ogImage && ogImage.trim()) || undefined;
+
+const formatDate = (date: Date): string =>
+  date.toLocaleDateString('ja-JP', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const allArticles = await getCollection('articles', ({ data }) => !data.draft);
+const relatedArticles = allArticles
+  .filter((entry) => entry.id !== currentSlug)
+  .sort((a, b) => {
+    const aSameCat = a.data.category === category ? 1 : 0;
+    const bSameCat = b.data.category === category ? 1 : 0;
+    if (aSameCat !== bSameCat) return bSameCat - aSameCat;
+    return b.data.pubDate.getTime() - a.data.pubDate.getTime();
+  })
+  .slice(0, 3);
+
+const breadcrumbs = [
+  { name: 'ホーム', href: '/' },
+  { name: '検証記事一覧', href: '/articles/' },
+  { name: title, href: currentPath },
+];
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogImage={resolvedOgImage}
+  currentPath={currentPath}
+  type="article"
+  pubDate={pubDate}
+  updatedDate={updatedDate}
+  category={category}
+  tags={tags}
+  authorName={resolvedAuthor}
+  breadcrumbs={breadcrumbs}
+>
+  <article class="article-page">
+    <header class="article-header">
+      <div class="container article-container">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <ol>
+            <li><a href="/">ホーム</a></li>
+            <li><a href="/articles/">検証記事一覧</a></li>
+            <li aria-current="page">{title}</li>
+          </ol>
+        </nav>
+
+        <div class="article-meta-header">
+          <span class={`badge badge-${categoryColor}`}>{category}</span>
+          {isPr && <span class="badge badge-secondary">{siteConfig.prDisclosure.shortLabel}</span>}
+          <div class="meta-items">
+            <time datetime={pubDate.toISOString()}>
+              公開: {formatDate(pubDate)}
+            </time>
+            {updatedDate && (
+              <time datetime={updatedDate.toISOString()}>
+                更新: {formatDate(updatedDate)}
+              </time>
+            )}
+            {readTime && <span>読了目安: {readTime}</span>}
+          </div>
+        </div>
+
+        <h1 class="article-title">{title}</h1>
+        <p class="article-lead">{description}</p>
+
+        {tags.length > 0 && (
+          <ul class="article-tags" aria-label="タグ">
+            {tags.map((tag) => (
+              <li class="article-tag">#{tag}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </header>
+
+    <div class="article-body">
+      <div class="container article-container">
+        {isPr && (
+          <aside class="pr-notice" aria-label="広告表記">
+            <span class="pr-badge">PR</span>
+            <p>{siteConfig.prDisclosure.bannerText}</p>
+          </aside>
+        )}
+
+        {tocHeadings.length > 0 && (
+          <nav class="table-of-contents" aria-label="目次">
+            <h2 class="toc-title">この記事の目次</h2>
+            <ol class="toc-list">
+              {tocHeadings.map((heading) => (
+                <li class={`toc-item toc-depth-${heading.depth}`}>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
+        <div class="prose">
+          <slot />
+        </div>
+
+        <aside class="article-disclaimer" aria-label="掲載情報の免責注記">
+          <p>
+            ※ 本記事に掲載している料金プラン・通信速度・キャンペーン条件・対応エリア等は執筆・検証時点の情報であり、変更される場合があります。お申し込み・ご契約前に、最新情報を必ず各公式サイトにてご確認ください。（<a href="/disclaimer/">免責事項の詳細を見る</a>）
+          </p>
+        </aside>
+
+        <aside class="author-box" aria-label="この記事を書いた人">
+          <div class="author-box-header">
+            <span class="author-label">執筆・実機検証</span>
+            <strong class="author-name">{resolvedAuthor}</strong>
+            <span class="author-role">{siteConfig.author.role}</span>
+          </div>
+          <p class="author-bio">{siteConfig.author.bio}</p>
+          <div class="author-meta">
+            <span>実績: {siteConfig.author.credentials}</span>
+            <a href="/about/">運営者情報・検証ポリシーを見る →</a>
+          </div>
+        </aside>
+
+        {relatedArticles.length > 0 && (
+          <section class="related-section" aria-labelledby="related-heading">
+            <h2 id="related-heading" class="related-title">あわせて読みたい検証記事</h2>
+            <div class="related-grid grid grid-cols-1 md:grid-cols-3">
+              {relatedArticles.map((entry) => (
+                <ArticleCard
+                  title={entry.data.title}
+                  description={entry.data.description}
+                  href={`/articles/${entry.id}/`}
+                  category={entry.data.category}
+                  categoryColor={entry.data.categoryColor}
+                  updatedDate={(entry.data.updatedDate || entry.data.pubDate).toISOString().slice(0, 10)}
+                  readTime={entry.data.readTime}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .article-page {
+    background: var(--color-bg);
+  }
+
+  .article-container {
+    max-width: 860px;
+  }
+
+  .article-header {
+    background: var(--color-bg-white);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-2xl) 0 var(--space-xl);
+  }
+
+  .breadcrumb {
+    margin-bottom: var(--space-lg);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumb a {
+    color: var(--color-text-secondary);
+  }
+
+  .breadcrumb li:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--space-xs);
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumb li[aria-current='page'] {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .article-meta-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+  }
+
+  .meta-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin-left: auto;
+  }
+
+  .article-title {
+    font-size: clamp(var(--text-2xl), 4vw, var(--text-4xl));
+    line-height: 1.25;
+    margin-bottom: var(--space-md);
+  }
+
+  .article-lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-md);
+  }
+
+  .article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    list-style: none;
+  }
+
+  .article-tag {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    padding: 2px var(--space-sm);
+    border-radius: var(--radius-full);
+  }
+
+  .article-body {
+    padding: var(--space-2xl) 0 var(--space-3xl);
+  }
+
+  .pr-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    margin-bottom: var(--space-xl);
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .pr-badge {
+    display: inline-block;
+    flex-shrink: 0;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: 2px var(--space-sm);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-alt);
+    color: var(--color-text-secondary);
+    border: 1px solid var(--color-border-strong);
+  }
+
+  .pr-notice p {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: var(--leading-normal);
+  }
+
+  .table-of-contents {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-2xl);
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .toc-title {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .toc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .toc-item a {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .toc-item a:hover {
+    color: var(--color-primary);
+  }
+
+  .toc-depth-3 {
+    padding-left: var(--space-lg);
+    font-size: var(--text-xs);
+  }
+
+  .article-disclaimer {
+    margin-top: var(--space-2xl);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .article-disclaimer p {
+    margin: 0;
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .author-box {
+    margin-top: var(--space-2xl);
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+
+  .author-box-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+  }
+
+  .author-label {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: 2px var(--space-sm);
+    border-radius: var(--radius-full);
+    background: var(--gradient-primary-subtle);
+    color: var(--color-primary);
+  }
+
+  .author-name {
+    font-size: var(--text-lg);
+    color: var(--color-text);
+  }
+
+  .author-role {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  .author-bio {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-md);
+  }
+
+  .author-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .related-section {
+    margin-top: var(--space-3xl);
+  }
+
+  .related-title {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-lg);
+  }
+
+  .related-grid {
+    gap: var(--space-lg);
+  }
+
+  @media (max-width: 640px) {
+    .meta-items {
+      margin-left: 0;
+    }
+
+    .table-of-contents,
+    .author-box {
+      padding: var(--space-lg);
+    }
+
+    .article-disclaimer {
+      padding: var(--space-md);
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll<HTMLTableElement>('.prose > table').forEach((table) => {
+      if (table.parentElement?.classList.contains('prose-table-wrap')) return;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'prose-table-wrap';
+      table.parentNode?.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+    });
+  });
+</script>

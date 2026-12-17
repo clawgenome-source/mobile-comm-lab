@@ -1,0 +1,172 @@
+---
+// CostBeforeAfter.astro - MDX用 費用ビフォーアフター比較枠
+interface Props {
+  title?: string;
+  beforeLabel?: string;
+  beforeAmount: string;
+  beforeDetail?: string;
+  afterLabel?: string;
+  afterAmount: string;
+  afterDetail?: string;
+  savingsLabel?: string;
+  note?: string;
+}
+
+const {
+  title = '導入コスト・維持費ビフォーアフター',
+  beforeLabel = '見直し前（従来）',
+  beforeAmount,
+  beforeDetail,
+  afterLabel = '見直し後（最適化）',
+  afterAmount,
+  afterDetail,
+  savingsLabel,
+  note,
+} = Astro.props;
+---
+
+<section class="cost-ba" aria-label={title}>
+  <div class="cost-ba-header">
+    <h3 class="cost-ba-title">{title}</h3>
+    {savingsLabel && <span class="cost-savings-badge">{savingsLabel}</span>}
+  </div>
+
+  <div class="cost-ba-grid">
+    <div class="cost-panel is-before">
+      <span class="cost-panel-label">{beforeLabel}</span>
+      <div class="cost-panel-amount">{beforeAmount}</div>
+      {beforeDetail && <p class="cost-panel-detail">{beforeDetail}</p>}
+    </div>
+
+    <div class="cost-arrow" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M5 12h14M13 5l7 7-7 7" />
+      </svg>
+    </div>
+
+    <div class="cost-panel is-after">
+      <span class="cost-panel-label">{afterLabel}</span>
+      <div class="cost-panel-amount">{afterAmount}</div>
+      {afterDetail && <p class="cost-panel-detail">{afterDetail}</p>}
+    </div>
+  </div>
+
+  {note && <p class="cost-ba-note">※ {note}</p>}
+</section>
+
+<style>
+  .cost-ba {
+    margin: var(--space-xl) 0;
+    padding: var(--space-xl);
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cost-ba-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  .cost-ba-title {
+    font-size: var(--text-lg);
+    margin: 0;
+    padding: 0;
+    border: none;
+  }
+
+  .cost-savings-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-xs) var(--space-md);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    border-radius: var(--radius-full);
+    background: var(--color-success-bg);
+    color: var(--color-success);
+    border: 1px solid var(--color-success-border);
+  }
+
+  .cost-ba-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: stretch;
+    gap: var(--space-md);
+  }
+
+  .cost-panel {
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background: var(--color-bg-alt);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .cost-panel.is-after {
+    background: var(--gradient-primary-subtle);
+    border-color: var(--color-primary);
+  }
+
+  .cost-panel-label {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    color: var(--color-text-muted);
+  }
+
+  .cost-panel.is-after .cost-panel-label {
+    color: var(--color-primary);
+  }
+
+  .cost-panel-amount {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    color: var(--color-text);
+  }
+
+  .cost-panel.is-before .cost-panel-amount {
+    text-decoration: line-through;
+    color: var(--color-text-muted);
+  }
+
+  .cost-panel.is-after .cost-panel-amount {
+    color: var(--color-primary);
+  }
+
+  .cost-panel-detail {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    margin: 0;
+  }
+
+  .cost-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+  }
+
+  .cost-ba-note {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin-top: var(--space-md);
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 640px) {
+    .cost-ba-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .cost-arrow svg {
+      transform: rotate(90deg);
+    }
+  }
+</style>

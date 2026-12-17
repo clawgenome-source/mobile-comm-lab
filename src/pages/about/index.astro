@@ -1,0 +1,342 @@
+---
+// about/index.astro - 運営者情報・免責事項・広告表記（siteConfig連動）
+import Layout from '../../layouts/Layout.astro';
+import { siteConfig } from '../../config/site.config';
+
+const breadcrumbs = [
+  { name: 'ホーム', href: '/' },
+  { name: '運営者情報・免責事項', href: '/about/' },
+];
+
+const snsEntries = [
+  siteConfig.sns.x ? { label: 'X (Twitter)', url: siteConfig.sns.x } : null,
+  siteConfig.sns.youtube ? { label: 'YouTube', url: siteConfig.sns.youtube } : null,
+  siteConfig.sns.github ? { label: 'GitHub', url: siteConfig.sns.github } : null,
+  siteConfig.sns.instagram ? { label: 'Instagram', url: siteConfig.sns.instagram } : null,
+  siteConfig.sns.note ? { label: 'note', url: siteConfig.sns.note } : null,
+].filter((item): item is { label: string; url: string } => item !== null);
+---
+
+<Layout
+  title="運営者情報・免責事項"
+  currentPath="/about/"
+  description={`${siteConfig.siteName}の運営者情報、免責事項、プライバシーポリシー、広告・アフィリエイト表記を掲載しています。`}
+  breadcrumbs={breadcrumbs}
+>
+  <article class="about-page">
+    <header class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <ol>
+            <li><a href="/">ホーム</a></li>
+            <li aria-current="page">運営者情報・免責事項</li>
+          </ol>
+        </nav>
+        <h1 class="page-title">運営者情報・免責事項</h1>
+        <p class="page-description">
+          {siteConfig.siteName}の運営ポリシー、免責事項、プライバシーポリシー、広告・アフィリエイト表記をまとめています。
+        </p>
+      </div>
+    </header>
+
+    <div class="about-body">
+      <div class="container">
+        <nav class="table-of-contents" aria-label="目次">
+          <h2>目次</h2>
+          <ol>
+            <li><a href="#operator">運営者情報</a></li>
+            <li><a href="#purpose">サイトのミッション・編集方針</a></li>
+            <li><a href="#disclaimer">免責事項</a></li>
+            <li><a href="#privacy">プライバシーポリシー</a></li>
+            <li><a href="#advertising">広告・アフィリエイト表記（PR表記）</a></li>
+            <li><a href="#contact">{snsEntries.length > 0 ? 'お問い合わせ・SNS' : 'お問い合わせ'}</a></li>
+          </ol>
+        </nav>
+
+        <section id="operator" class="about-section">
+          <h2>運営者情報</h2>
+
+          <div class="operator-card">
+            <div class="operator-info">
+              <h3>サイト名</h3>
+              <p>{siteConfig.siteName}</p>
+            </div>
+            <div class="operator-info">
+              <h3>ドメイン</h3>
+              <p>{siteConfig.domain}</p>
+            </div>
+            <div class="operator-info">
+              <h3>運営責任者・執筆</h3>
+              <p>{siteConfig.author.name}</p>
+            </div>
+            <div class="operator-info">
+              <h3>運営組織</h3>
+              <p>{siteConfig.author.organization}</p>
+            </div>
+            <div class="operator-info">
+              <h3>連絡先</h3>
+              {siteConfig.author.email ? (
+                <p><a href={`mailto:${siteConfig.author.email}`}>{siteConfig.author.email}</a></p>
+              ) : (
+                <p><a href="/contact/">お問い合わせページ</a></p>
+              )}
+            </div>
+            <div class="operator-info">
+              <h3>設立 / 所在地</h3>
+              <p>{siteConfig.author.established} / {siteConfig.author.location}</p>
+            </div>
+          </div>
+
+          <h3>執筆者プロフィール</h3>
+          <p><strong>{siteConfig.author.role}</strong></p>
+          <p>{siteConfig.author.bio}</p>
+          <p><strong>実績・検証基準：</strong>{siteConfig.author.credentials}</p>
+
+          <h3>ミッション</h3>
+          <blockquote>{siteConfig.author.mission}</blockquote>
+        </section>
+
+        <section id="purpose" class="about-section">
+          <h2>サイトのミッション・編集方針</h2>
+          <p>{siteConfig.description}</p>
+          <ol>
+            <li><strong>実測・一次情報主義</strong>：カタログスペックや宣伝文句だけでなく、実機検証・請求明細・実体験に基づいた一次情報を重視します。</li>
+            <li><strong>デメリットの明記</strong>：紹介する製品やサービスに制限・注意点・向かないケースがある場合は、隠さず明記します。</li>
+            <li><strong>中立性と透明性</strong>：アフィリエイト報酬の有無や単価でランキング順位を操作せず、読者の意思決定に役立つ基準で評価します。</li>
+          </ol>
+        </section>
+
+        <section id="disclaimer" class="about-section">
+          <h2>免責事項</h2>
+          <p>{siteConfig.prDisclosure.footerDisclaimer}</p>
+          <p>
+            当サイトに掲載された内容によって生じた損害等の一切の責任を負いかねますので、最終的な契約・購入・作業等のご判断は読者様ご自身の責任にてお願いいたします。
+          </p>
+          <p><a href="/disclaimer/">免責事項の全文を見る →</a></p>
+        </section>
+
+        <section id="privacy" class="about-section">
+          <h2>プライバシーポリシー</h2>
+          <p>
+            当サイトでは、アクセス解析および広告配信の最適化のためにCookie（クッキー）を使用する場合があります。Cookieにより収集される情報には、個人を特定できる氏名・住所・電話番号等は含まれません。ブラウザの設定によりCookieを無効化することが可能です。
+          </p>
+          <p><a href="/privacy/">プライバシーポリシーの全文を見る →</a></p>
+        </section>
+
+        <section id="advertising" class="about-section">
+          <h2>広告・アフィリエイト表記（PR表記）</h2>
+          <p>{siteConfig.prDisclosure.bannerText}</p>
+          <h3>主な提携プログラム・ASP</h3>
+          <ul>
+            {siteConfig.asp.programs.map((prog) => (
+              <li>
+                <strong>{prog.name}</strong>：{prog.description}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="contact" class="about-section">
+          <h2>{snsEntries.length > 0 ? 'お問い合わせ・SNS' : 'お問い合わせ'}</h2>
+          <p>記事内容の誤りのご指摘、掲載のご相談、取材依頼等は<a href="/contact/">お問い合わせページ</a>よりご連絡ください。</p>
+          {siteConfig.author.email && (
+            <p>
+              <strong>メール：</strong>
+              <a href={`mailto:${siteConfig.author.email}`}>{siteConfig.author.email}</a>
+            </p>
+          )}
+
+          {snsEntries.length > 0 && (
+            <>
+              <h3>公式SNS・メディア</h3>
+              <ul>
+                {snsEntries.map((sns) => (
+                  <li>
+                    <strong>{sns.label}</strong>：
+                    <a href={sns.url} target="_blank" rel="noopener noreferrer">{sns.url}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+
+        <div class="about-footer">
+          <p class="copyright">&copy; {new Date().getFullYear()} {siteConfig.siteName}. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .about-page {
+    background: var(--color-bg);
+  }
+
+  .page-header {
+    background: var(--color-bg-white);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-2xl) 0 var(--space-xl);
+  }
+
+  .breadcrumb {
+    margin-bottom: var(--space-lg);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumb a {
+    color: var(--color-text-secondary);
+  }
+
+  .breadcrumb li[aria-current='page'] {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .breadcrumb li:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  .page-title {
+    font-size: clamp(var(--text-2xl), 5vw, var(--text-4xl));
+    font-weight: 800;
+    margin-bottom: var(--space-md);
+  }
+
+  .page-description {
+    font-size: var(--text-lg);
+    color: var(--color-text-secondary);
+    max-width: 720px;
+  }
+
+  .about-body {
+    padding: var(--space-2xl) 0 var(--space-3xl);
+  }
+
+  .about-body .container {
+    max-width: 820px;
+  }
+
+  .table-of-contents {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .table-of-contents h2 {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-md);
+  }
+
+  .table-of-contents ol {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .table-of-contents a {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  .about-section {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .about-section h2 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--color-primary);
+  }
+
+  .about-section h3 {
+    font-size: var(--text-lg);
+    margin: var(--space-xl) 0 var(--space-sm);
+  }
+
+  .about-section p {
+    color: var(--color-text-secondary);
+  }
+
+  .about-section ul,
+  .about-section ol {
+    margin: var(--space-md) 0;
+    padding-left: var(--space-xl);
+    color: var(--color-text-secondary);
+  }
+
+  .about-section li {
+    margin-bottom: var(--space-sm);
+  }
+
+  .about-section blockquote {
+    border-left: 4px solid var(--color-primary);
+    margin: var(--space-lg) 0;
+    color: var(--color-text);
+    background: var(--gradient-primary-subtle);
+    padding: var(--space-lg);
+    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  }
+
+  .operator-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-md);
+    margin: var(--space-lg) 0;
+  }
+
+  .operator-info {
+    padding: var(--space-md);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .operator-info h3 {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin: 0 0 var(--space-xs);
+  }
+
+  .operator-info p {
+    margin: 0;
+    font-weight: 600;
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    word-break: break-word;
+  }
+
+  .about-footer {
+    text-align: center;
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 640px) {
+    .about-section {
+      padding: var(--space-lg);
+    }
+  }
+</style>

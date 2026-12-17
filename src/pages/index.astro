@@ -1,16 +1,140 @@
 ---
+// index.astro - トップページ（siteConfig & Content Collection 連動）
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import ComparisonRanking from '../components/ComparisonRanking.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import QuickDiagnosis from '../components/QuickDiagnosis.astro';
+import { siteConfig } from '../config/site.config';
+
+const collectionArticles = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+
+const formatDate = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout
+  title={siteConfig.siteName}
+  currentPath="/"
+  description={siteConfig.description}
+>
+  <Hero />
+
+  <ComparisonRanking />
+
+  <!-- 最新検証記事一覧 -->
+  <section class="articles-section section" aria-labelledby="articles-title">
+    <div class="container">
+      <header class="section-header">
+        <h2 id="articles-title" class="section-title">最新検証記事</h2>
+        <p class="section-subtitle">
+          {siteConfig.tagline}
+        </p>
+      </header>
+
+      <div class="articles-grid grid grid-cols-1 md:grid-cols-2" role="list">
+        {collectionArticles.map((entry, idx) => (
+          <ArticleCard
+            title={entry.data.title}
+            description={entry.data.description}
+            href={`/articles/${entry.id}/`}
+            category={entry.data.category}
+            categoryColor={entry.data.categoryColor}
+            updatedDate={formatDate(entry.data.updatedDate || entry.data.pubDate)}
+            readTime={entry.data.readTime}
+            featured={idx === 0 && entry.data.featured}
+          />
+        ))}
+      </div>
+
+      <div class="section-cta" style="text-align: center; margin-top: var(--space-2xl);">
+        <a href="/articles/" class="btn btn-primary btn-lg">
+          全ての検証記事を見る
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {siteConfig.id === 'ai-cost-hack-lab' && <QuickDiagnosis />}
+
+  <!-- 編集ポリシー・PR表記サマリー -->
+  <section class="policy-section section" aria-labelledby="policy-title">
+    <div class="container">
+      <div class="policy-card">
+        <span class="badge badge-secondary">{siteConfig.prDisclosure.shortLabel}</span>
+        <h2 id="policy-title" class="policy-title">{siteConfig.siteName}の検証ポリシー</h2>
+        <p class="policy-desc">{siteConfig.prDisclosure.bannerText}</p>
+        <div class="policy-author">
+          <span>運営・執筆: <strong>{siteConfig.author.name}</strong></span>
+          <a href="/about/" class="btn btn-outline btn-sm">運営者情報・免責事項を見る</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .articles-section {
+    background: var(--color-bg-white);
+  }
+
+  .articles-grid {
+    gap: var(--space-lg);
+  }
+
+  .section-cta {
+    margin-top: var(--space-xl);
+  }
+
+  .policy-section {
+    background: var(--color-bg);
+  }
+
+  .policy-card {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+  }
+
+  .policy-title {
+    font-size: var(--text-2xl);
+    margin: var(--space-md) 0 var(--space-sm);
+  }
+
+  .policy-desc {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  .policy-author {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 640px) {
+    .policy-card {
+      padding: var(--space-xl);
+    }
+
+    .policy-title {
+      font-size: var(--text-xl);
+    }
+  }
+</style>

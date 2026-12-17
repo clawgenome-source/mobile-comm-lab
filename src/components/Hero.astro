@@ -1,0 +1,340 @@
+---
+// Hero.astro - トップページヒーローセクション（siteConfig連動）
+import { siteConfig } from '../config/site.config';
+
+const { hero } = siteConfig;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge animate-fade-in-up">
+        <span class="badge badge-primary">{hero.badge}</span>
+        <span class="badge badge-secondary hero-pr-badge">{siteConfig.prDisclosure.shortLabel}</span>
+      </div>
+
+      <h1 id="hero-title" class="hero-title animate-fade-in-up delay-1">
+        {hero.titleLine1}<br />
+        <span class="gradient-text">{hero.titleHighlight}</span>
+      </h1>
+
+      <p class="hero-subtitle animate-fade-in-up delay-2">
+        {hero.subtitle}
+      </p>
+
+      <div class="hero-actions animate-fade-in-up delay-3">
+        <a href={hero.primaryCta.href} class="btn btn-primary btn-lg">
+          {hero.primaryCta.label}
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a href={hero.secondaryCta.href} class="btn btn-secondary btn-lg">
+          {hero.secondaryCta.label}
+        </a>
+      </div>
+
+      <div class="hero-stats animate-fade-in-up delay-4">
+        {hero.stats.map((stat) => (
+          <div class="stat">
+            <span class="stat-number">{stat.value}</span>
+            <span class="stat-label">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="hero-visual animate-fade-in-up delay-5" aria-hidden="true">
+      <div class="hero-cards">
+        {hero.cards.map((card) => (
+          <div class={`hero-card ${card.variant}`}>
+            <div class="card-glow"></div>
+            <div class="card-content">
+              <span class={`card-tag ${card.variant === 'ultra' ? 'premium' : card.variant === 'free' ? 'free' : ''}`}>
+                {card.tag}
+              </span>
+              <h3>
+                {card.priceLabel} <span class="price">{card.priceValue}</span>
+              </h3>
+              <ul>
+                {card.points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <p class="hero-disclaimer">
+      ※ 記載の料金・仕様・計測値は執筆時点の目安です。最新情報は必ず各公式サイトをご確認ください。
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding: var(--space-3xl) 0 var(--space-2xl);
+    background: var(--color-bg);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 420px;
+    background: var(--gradient-hero);
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  @media (min-width: 769px) {
+    .hero {
+      padding: var(--space-3xl) 0;
+    }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  .hero-title {
+    font-size: clamp(var(--text-3xl), 5vw, var(--text-4xl));
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-lg);
+    color: var(--color-text);
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-xl);
+    max-width: 620px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .stat-number {
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  .hero-visual {
+    margin-top: var(--space-2xl);
+  }
+
+  .hero-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  @media (min-width: 640px) {
+    .hero-cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .hero-card {
+    position: relative;
+    min-width: 0;
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-lg);
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .hero-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-border-strong);
+  }
+
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    background: var(--gradient-primary);
+  }
+
+  .hero-card.free::before {
+    background: linear-gradient(90deg, var(--color-success), var(--color-primary));
+  }
+
+  .card-glow {
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-primary);
+    opacity: 0;
+    border-radius: var(--radius-xl);
+    filter: blur(40px);
+    transition: opacity var(--transition-normal);
+    pointer-events: none;
+  }
+
+  .hero-card:hover .card-glow {
+    opacity: 0.14;
+  }
+
+  .card-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-tag {
+    display: inline-block;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-md);
+    background: var(--gradient-primary-subtle);
+    color: var(--color-primary);
+  }
+
+  .card-tag.premium {
+    background: var(--gradient-primary);
+    color: #ffffff;
+  }
+
+  .card-tag.free {
+    background: var(--color-success-bg);
+    color: var(--color-success);
+  }
+
+  .hero-card h3 {
+    font-size: var(--text-base);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+    color: var(--color-text-secondary);
+  }
+
+  .hero-card .price {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-left: 4px;
+  }
+
+  .hero-card.free .price {
+    color: var(--color-success);
+  }
+
+  .hero-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .hero-card li {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .hero-card li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--color-primary);
+  }
+
+  .hero-card.ultra li::before {
+    background: var(--color-accent);
+  }
+
+  .hero-card.free li::before {
+    background: var(--color-success);
+  }
+
+  .hero-disclaimer {
+    margin-top: var(--space-md);
+    margin-bottom: 0;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    text-align: right;
+  }
+
+  @media (max-width: 640px) {
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-md);
+    }
+
+    .hero-disclaimer {
+      text-align: left;
+    }
+  }
+</style>

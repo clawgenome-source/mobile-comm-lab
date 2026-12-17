@@ -1,0 +1,260 @@
+---
+// contact/index.astro - お問い合わせページ（GoogleフォームURL差し込み対応）
+import Layout from '../../layouts/Layout.astro';
+import { siteConfig } from '../../config/site.config';
+
+const breadcrumbs = [
+  { name: 'ホーム', href: '/' },
+  { name: 'お問い合わせ', href: '/contact/' },
+];
+
+const contactFormUrl = (siteConfig.contactFormUrl || '').trim();
+const hasContactFormUrl = /^https?:\/\//i.test(contactFormUrl);
+---
+
+<Layout
+  title="お問い合わせ"
+  currentPath="/contact/"
+  description={`${siteConfig.siteName}へのお問い合わせ窓口です。記事内容のご指摘、修正のご依頼、掲載に関するご相談はこちらからお送りください。`}
+  breadcrumbs={breadcrumbs}
+>
+  <article class="contact-page">
+    <header class="page-header">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="パンくずリスト">
+          <ol>
+            <li><a href="/">ホーム</a></li>
+            <li aria-current="page">お問い合わせ</li>
+          </ol>
+        </nav>
+        <h1 class="page-title">お問い合わせ</h1>
+        <p class="page-description">
+          {siteConfig.siteName}に関するご意見・記事内容の誤りのご指摘・掲載のご相談などは、下記窓口よりご連絡ください。
+        </p>
+      </div>
+    </header>
+
+    <div class="contact-body">
+      <div class="container">
+        <section class="contact-section">
+          <h2>お問い合わせ窓口（Googleフォーム）</h2>
+
+          {hasContactFormUrl ? (
+            <div class="form-ready-box">
+              <p>
+                お問い合わせは専用のGoogleフォームより受け付けております。下記のボタンからフォーム画面を開き、必要事項をご入力ください。
+              </p>
+              <a
+                href={contactFormUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary btn-lg contact-cta-btn"
+              >
+                お問い合わせフォーム（Googleフォーム）を開く
+              </a>
+            </div>
+          ) : (
+            <div class="form-placeholder-box" role="region" aria-label="お問い合わせフォーム準備中案内">
+              <!-- GOOGLE_FORM_URL_PLACEHOLDER: src/config/site.config.ts の contactFormUrl に公開したGoogleフォームURLを設定してください -->
+              <span class="placeholder-badge">Googleフォーム設置用プレースホルダー</span>
+              <h3>現在お問い合わせフォームのリンクを調整中です</h3>
+              <p>
+                当サイト専用のお問い合わせフォーム（Googleフォーム）は現在URL設定を最終確認中です。公開設定の完了後、本枠内にフォームへの遷移ボタンが表示されます。
+              </p>
+              <div class="placeholder-meta">
+                <p class="placeholder-note">
+                  管理者向けメモ：<code>src/config/site.config.ts</code> 内の <code>contactFormUrl</code> に Googleフォームの公開URL（<code>https://docs.google.com/forms/...</code>）を設定すると、自動的にフォームリンクボタンへ切り替わります。
+                </p>
+              </div>
+            </div>
+          )}
+        </section>
+
+        <section class="contact-section">
+          <h2>受付対象となるお問い合わせ内容</h2>
+          <ul>
+            <li>掲載記事内のデータ・料金プラン・仕様等の誤りに関するご指摘</li>
+            <li>通信機器・サービスのレビューや掲載に関するご相談</li>
+            <li>著作権・引用・掲載内容の修正・削除に関するご連絡</li>
+            <li>その他、当サイトの運営に関するご意見・ご要望</li>
+          </ul>
+          <p class="contact-note">
+            ※ 個別の回線契約トラブルや通信事業者・メーカー様のサポート窓口に関するお問い合わせにはお答えできない場合があります。あらかじめご了承ください。
+          </p>
+        </section>
+
+        <section class="contact-section">
+          <h2>返信目安と個人情報の取り扱い</h2>
+          <p>
+            いただいたお問い合わせは運営責任者（{siteConfig.author.name}）にて確認し、通常 2〜3 営業日以内を目安にご返信いたします。内容によっては回答にお時間をいただく場合や、返信を差し控えさせていただく場合がございます。
+          </p>
+          <p>
+            お問い合わせフォームからご提供いただくお名前・メールアドレス等の情報は、ご回答および必要なご連絡のみに利用いたします。詳細は<a href="/privacy/">プライバシーポリシー</a>および<a href="/disclaimer/">免責事項</a>をご確認ください。
+          </p>
+        </section>
+      </div>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .contact-page {
+    background: var(--color-bg);
+  }
+
+  .page-header {
+    background: var(--color-bg-white);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-2xl) 0 var(--space-xl);
+  }
+
+  .breadcrumb {
+    margin-bottom: var(--space-lg);
+  }
+
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    list-style: none;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .breadcrumb a {
+    color: var(--color-text-secondary);
+  }
+
+  .breadcrumb li[aria-current='page'] {
+    color: var(--color-text);
+    font-weight: 500;
+  }
+
+  .breadcrumb li:not(:last-child)::after {
+    content: '/';
+    margin-left: var(--space-sm);
+    color: var(--color-text-muted);
+  }
+
+  .page-title {
+    font-size: clamp(var(--text-2xl), 5vw, var(--text-4xl));
+    font-weight: 800;
+    margin-bottom: var(--space-md);
+  }
+
+  .page-description {
+    font-size: var(--text-base);
+    color: var(--color-text-secondary);
+    max-width: 720px;
+    margin: 0;
+  }
+
+  .contact-body {
+    padding: var(--space-2xl) 0 var(--space-3xl);
+  }
+
+  .contact-body .container {
+    max-width: 820px;
+  }
+
+  .contact-section {
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    margin-bottom: var(--space-xl);
+  }
+
+  .contact-section h2 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-md);
+    padding-bottom: var(--space-sm);
+    border-bottom: 2px solid var(--color-primary);
+  }
+
+  .contact-section p {
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  .contact-section ul {
+    margin: var(--space-md) 0;
+    padding-left: var(--space-xl);
+    color: var(--color-text-secondary);
+    font-size: var(--text-sm);
+  }
+
+  .contact-section li {
+    margin-bottom: var(--space-xs);
+  }
+
+  .form-ready-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-md);
+    padding: var(--space-lg);
+    background: var(--gradient-primary-subtle);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+  }
+
+  .form-ready-box p {
+    margin: 0;
+  }
+
+  .contact-cta-btn {
+    max-width: 100%;
+  }
+
+  .form-placeholder-box {
+    padding: var(--space-xl);
+    background: var(--color-bg-alt);
+    border: 2px dashed var(--color-border-strong);
+    border-radius: var(--radius-lg);
+  }
+
+  .placeholder-badge {
+    display: inline-block;
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: 2px var(--space-sm);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-white);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+    margin-bottom: var(--space-sm);
+  }
+
+  .form-placeholder-box h3 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-sm);
+  }
+
+  .placeholder-meta {
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .placeholder-note {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-note {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 640px) {
+    .contact-section,
+    .form-placeholder-box {
+      padding: var(--space-lg);
+    }
+  }
+</style>

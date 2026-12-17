@@ -1,0 +1,326 @@
+/* ========================================
+   7サイト対応 マルチテーマ デザイントークン
+   <html data-theme="..."> で切り替わります
+   ======================================== */
+
+/* 1. ai-cost-hack-lab（AIコスパ実機検証ラボ：テック・ダーク調 / 濃紺＋シアン） */
+[data-theme='ai-cost-hack-lab'] {
+  color-scheme: dark;
+
+  --color-bg: #0b1120;
+  --color-bg-white: #111827;
+  --color-bg-alt: #1e293b;
+  --color-header-bg: rgba(11, 17, 32, 0.9);
+  --color-text: #f1f5f9;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-on-primary: #06131f;
+  --color-border: #243247;
+  --color-border-strong: #334155;
+
+  --color-primary: #06b6d4;
+  --color-primary-light: #22d3ee;
+  --color-primary-dark: #0891b2;
+  --color-secondary: #38bdf8;
+  --color-accent: #818cf8;
+  --color-focus-ring: rgba(6, 182, 212, 0.35);
+
+  --gradient-primary: linear-gradient(135deg, #06b6d4 0%, #0ea5e9 55%, #3b82f6 100%);
+  --gradient-primary-subtle: linear-gradient(135deg, rgba(6, 182, 212, 0.16) 0%, rgba(56, 189, 248, 0.14) 100%);
+  --gradient-hero: linear-gradient(135deg, #0891b2 0%, #1d4ed8 100%);
+  --gradient-card: linear-gradient(145deg, #111827 0%, #0f172a 100%);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 6px 18px rgba(6, 182, 212, 0.14);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --shadow-xl: 0 24px 56px rgba(0, 0, 0, 0.55);
+
+  --color-success: #34d399;
+  --color-success-bg: rgba(16, 185, 129, 0.14);
+  --color-success-border: rgba(52, 211, 153, 0.35);
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(245, 158, 11, 0.14);
+  --color-warning-border: rgba(251, 191, 36, 0.35);
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(239, 68, 68, 0.14);
+  --color-danger-border: rgba(248, 113, 113, 0.35);
+  --color-info: #38bdf8;
+  --color-info-bg: rgba(56, 189, 248, 0.14);
+  --color-info-border: rgba(56, 189, 248, 0.35);
+}
+
+/* 2. car-diy-lab（4気筒変態名車と DIY維持費ハックラボ：ガレージ調 / チャコール＋オレンジ） */
+[data-theme='car-diy-lab'] {
+  color-scheme: dark;
+
+  --color-bg: #141619;
+  --color-bg-white: #1c1f24;
+  --color-bg-alt: #272b33;
+  --color-header-bg: rgba(20, 22, 25, 0.92);
+  --color-text: #f3f4f6;
+  --color-text-secondary: #d1d5db;
+  --color-text-muted: #9ca3af;
+  --color-on-primary: #1a0d02;
+  --color-border: #323741;
+  --color-border-strong: #4b5262;
+
+  --color-primary: #f97316;
+  --color-primary-light: #fb923c;
+  --color-primary-dark: #ea580c;
+  --color-secondary: #f59e0b;
+  --color-accent: #ef4444;
+  --color-focus-ring: rgba(249, 115, 22, 0.35);
+
+  --gradient-primary: linear-gradient(135deg, #f97316 0%, #ea580c 60%, #f59e0b 100%);
+  --gradient-primary-subtle: linear-gradient(135deg, rgba(249, 115, 22, 0.18) 0%, rgba(245, 158, 11, 0.14) 100%);
+  --gradient-hero: linear-gradient(135deg, #ea580c 0%, #b45309 100%);
+  --gradient-card: linear-gradient(145deg, #1c1f24 0%, #17191d 100%);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 6px 18px rgba(249, 115, 22, 0.14);
+  --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 24px 56px rgba(0, 0, 0, 0.6);
+
+  --color-success: #4ade80;
+  --color-success-bg: rgba(34, 197, 94, 0.14);
+  --color-success-border: rgba(74, 222, 128, 0.35);
+  --color-warning: #fbbf24;
+  --color-warning-bg: rgba(245, 158, 11, 0.14);
+  --color-warning-border: rgba(251, 191, 36, 0.35);
+  --color-danger: #f87171;
+  --color-danger-bg: rgba(239, 68, 68, 0.14);
+  --color-danger-border: rgba(248, 113, 113, 0.35);
+  --color-info: #60a5fa;
+  --color-info-bg: rgba(96, 165, 250, 0.14);
+  --color-info-border: rgba(96, 165, 250, 0.35);
+}
+
+/* 3. mens-datsumo-lab（15年戦士のメンズ脱毛＆ムダ毛ケア検証ラボ：清潔感メディカル調 / 白＋ネイビー・水色） */
+[data-theme='mens-datsumo-lab'] {
+  color-scheme: light;
+
+  --color-bg: #f8fafc;
+  --color-bg-white: #ffffff;
+  --color-bg-alt: #f1f5f9;
+  --color-header-bg: rgba(255, 255, 255, 0.94);
+  --color-text: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-muted: #64748b;
+  --color-on-primary: #ffffff;
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  --color-primary: #1e3a8a;
+  --color-primary-light: #2563eb;
+  --color-primary-dark: #172554;
+  --color-secondary: #0ea5e9;
+  --color-accent: #38bdf8;
+  --color-focus-ring: rgba(30, 58, 138, 0.2);
+
+  --gradient-primary: linear-gradient(135deg, #1e3a8a 0%, #0284c7 60%, #0ea5e9 100%);
+  --gradient-primary-subtle: linear-gradient(135deg, rgba(30, 58, 138, 0.08) 0%, rgba(14, 165, 233, 0.1) 100%);
+  --gradient-hero: linear-gradient(135deg, #1e3a8a 0%, #38bdf8 100%);
+  --gradient-card: linear-gradient(145deg, #ffffff 0%, #f0f9ff 100%);
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 14px rgba(30, 58, 138, 0.09);
+  --shadow-lg: 0 12px 32px rgba(30, 58, 138, 0.12);
+  --shadow-xl: 0 20px 48px rgba(30, 58, 138, 0.16);
+
+  --color-success: #047857;
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #a7f3d0;
+  --color-warning: #b45309;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-info: #0369a1;
+  --color-info-bg: #f0f9ff;
+  --color-info-border: #bae6fd;
+}
+
+/* 4. mobile-comm-lab（車内＆移動中モバイル通信検証ラボ：モビリティ実用調 / 白＋スレートブルー） */
+[data-theme='mobile-comm-lab'] {
+  color-scheme: light;
+
+  --color-bg: #f8fafc;
+  --color-bg-white: #ffffff;
+  --color-bg-alt: #f1f5f9;
+  --color-header-bg: rgba(255, 255, 255, 0.94);
+  --color-text: #1e293b;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-on-primary: #ffffff;
+  --color-border: #dce3ec;
+  --color-border-strong: #cbd5e1;
+
+  --color-primary: #334155;
+  --color-primary-light: #475569;
+  --color-primary-dark: #1e293b;
+  --color-secondary: #2563eb;
+  --color-accent: #0ea5e9;
+  --color-focus-ring: rgba(37, 99, 235, 0.22);
+
+  --gradient-primary: linear-gradient(135deg, #334155 0%, #2563eb 75%, #0ea5e9 100%);
+  --gradient-primary-subtle: linear-gradient(135deg, rgba(51, 65, 85, 0.08) 0%, rgba(37, 99, 235, 0.1) 100%);
+  --gradient-hero: linear-gradient(135deg, #334155 0%, #2563eb 100%);
+  --gradient-card: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+
+  --shadow-sm: 0 1px 3px rgba(30, 41, 59, 0.05);
+  --shadow-md: 0 4px 14px rgba(51, 65, 85, 0.1);
+  --shadow-lg: 0 12px 32px rgba(51, 65, 85, 0.13);
+  --shadow-xl: 0 20px 48px rgba(51, 65, 85, 0.16);
+
+  --color-success: #047857;
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #a7f3d0;
+  --color-warning: #b45309;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-info: #1d4ed8;
+  --color-info-bg: #eff6ff;
+  --color-info-border: #bfdbfe;
+}
+
+/* 5. mobile-setsuyaku-lab（元ケータイ乞食の通信費・経済圏パズル検証ラボ：マネーお得攻略調 / 白＋エメラルドグリーン） */
+[data-theme='mobile-setsuyaku-lab'] {
+  color-scheme: light;
+
+  --color-bg: #f7fcf9;
+  --color-bg-white: #ffffff;
+  --color-bg-alt: #ecfdf5;
+  --color-header-bg: rgba(255, 255, 255, 0.94);
+  --color-text: #06281e;
+  --color-text-secondary: #2d4f43;
+  --color-text-muted: #5c7a6f;
+  --color-on-primary: #ffffff;
+  --color-border: #d1fae5;
+  --color-border-strong: #a7f3d0;
+
+  --color-primary: #059669;
+  --color-primary-light: #10b981;
+  --color-primary-dark: #047857;
+  --color-secondary: #0d9488;
+  --color-accent: #f59e0b;
+  --color-focus-ring: rgba(5, 150, 105, 0.22);
+
+  --gradient-primary: linear-gradient(135deg, #059669 0%, #10b981 60%, #0d9488 100%);
+  --gradient-primary-subtle: linear-gradient(135deg, rgba(5, 150, 105, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+  --gradient-hero: linear-gradient(135deg, #047857 0%, #10b981 100%);
+  --gradient-card: linear-gradient(145deg, #ffffff 0%, #ecfdf5 100%);
+
+  --shadow-sm: 0 1px 3px rgba(5, 150, 105, 0.06);
+  --shadow-md: 0 4px 14px rgba(5, 150, 105, 0.1);
+  --shadow-lg: 0 12px 32px rgba(5, 150, 105, 0.13);
+  --shadow-xl: 0 20px 48px rgba(5, 150, 105, 0.16);
+
+  --color-success: #047857;
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #6ee7b7;
+  --color-warning: #b45309;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-info: #0f766e;
+  --color-info-bg: #f0fdfa;
+  --color-info-border: #99f6e4;
+}
+
+/* 6. offgrid-diy-lab（補助金＆DIYオフグリッド要塞化ラボ：ナチュラルエネルギー調 / オフホワイト＋フォレストグリーン） */
+[data-theme='offgrid-diy-lab'] {
+  color-scheme: light;
+
+  --color-bg: #f7f6f1;
+  --color-bg-white: #ffffff;
+  --color-bg-alt: #efede4;
+  --color-header-bg: rgba(247, 246, 241, 0.94);
+  --color-text: #1c2820;
+  --color-text-secondary: #3f4f44;
+  --color-text-muted: #66756b;
+  --color-on-primary: #ffffff;
+  --color-border: #dcd8c8;
+  --color-border-strong: #c5c0ac;
+
+  --color-primary: #1b5e3a;
+  --color-primary-light: #2e7d4f;
+  --color-primary-dark: #13442a;
+  --color-secondary: #4d7c0f;
+  --color-accent: #ca8a04;
+  --color-focus-ring: rgba(27, 94, 58, 0.22);
+
+  --gradient-primary: linear-gradient(135deg, #1b5e3a 0%, #2e7d4f 60%, #4d7c0f 100%);
+  --gradient-primary-subtle: linear-gradient(135deg, rgba(27, 94, 58, 0.09) 0%, rgba(77, 124, 15, 0.09) 100%);
+  --gradient-hero: linear-gradient(135deg, #13442a 0%, #4d7c0f 100%);
+  --gradient-card: linear-gradient(145deg, #ffffff 0%, #f4f6ef 100%);
+
+  --shadow-sm: 0 1px 3px rgba(27, 94, 58, 0.06);
+  --shadow-md: 0 4px 14px rgba(27, 94, 58, 0.1);
+  --shadow-lg: 0 12px 32px rgba(27, 94, 58, 0.13);
+  --shadow-xl: 0 20px 48px rgba(27, 94, 58, 0.16);
+
+  --color-success: #15803d;
+  --color-success-bg: #f0fdf4;
+  --color-success-border: #bbf7d0;
+  --color-warning: #a16207;
+  --color-warning-bg: #fefce8;
+  --color-warning-border: #fef08a;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-info: #1b5e3a;
+  --color-info-bg: #f3f7f4;
+  --color-info-border: #bfd8c8;
+}
+
+/* 7. travel-cost-lab（見栄っ張り夫のホテル予約コスパ攻略ラボ：ラグジュアリートラベル調 / アイボリー＋ワインレッド） */
+[data-theme='travel-cost-lab'] {
+  color-scheme: light;
+
+  --color-bg: #faf7f2;
+  --color-bg-white: #ffffff;
+  --color-bg-alt: #f3ece2;
+  --color-header-bg: rgba(250, 247, 242, 0.94);
+  --color-text: #2a181d;
+  --color-text-secondary: #593b42;
+  --color-text-muted: #84676e;
+  --color-on-primary: #ffffff;
+  --color-border: #e6dbd0;
+  --color-border-strong: #d4c3b4;
+
+  --color-primary: #7c1d34;
+  --color-primary-light: #9f2442;
+  --color-primary-dark: #5b1325;
+  --color-secondary: #b45309;
+  --color-accent: #d97706;
+  --color-focus-ring: rgba(124, 29, 52, 0.22);
+
+  --gradient-primary: linear-gradient(135deg, #7c1d34 0%, #9f2442 65%, #b45309 100%);
+  --gradient-primary-subtle: linear-gradient(135deg, rgba(124, 29, 52, 0.09) 0%, rgba(180, 83, 9, 0.09) 100%);
+  --gradient-hero: linear-gradient(135deg, #5b1325 0%, #b45309 100%);
+  --gradient-card: linear-gradient(145deg, #ffffff 0%, #fbf6ef 100%);
+
+  --shadow-sm: 0 1px 3px rgba(42, 24, 29, 0.05);
+  --shadow-md: 0 4px 14px rgba(124, 29, 52, 0.1);
+  --shadow-lg: 0 12px 32px rgba(124, 29, 52, 0.14);
+  --shadow-xl: 0 20px 48px rgba(124, 29, 52, 0.17);
+
+  --color-success: #047857;
+  --color-success-bg: #ecfdf5;
+  --color-success-border: #a7f3d0;
+  --color-warning: #b45309;
+  --color-warning-bg: #fffbeb;
+  --color-warning-border: #fde68a;
+  --color-danger: #991b1b;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fecaca;
+  --color-info: #7c1d34;
+  --color-info-bg: #fdf2f4;
+  --color-info-border: #f5ccd4;
+}
